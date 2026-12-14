@@ -38,7 +38,10 @@ jobs:
           java-version: 21
 
       - name: Set up the Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          echo "Android SDK is at $ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" || true
 
       - name: Install packages
         run: npm ci
