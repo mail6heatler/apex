@@ -1,0 +1,8 @@
+{
+  "appId": "com.shourobh.recomp",
+  "appName": "Recomp Tracker",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#f2fbf7"
+  }
+}

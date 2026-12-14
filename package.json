@@ -1,0 +1,26 @@
+{
+  "name": "recomp-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shourobh's recomp tracker as an Android app",
+  "scripts": {
+    "prepare-web": "node scripts/prepare-web.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.2.0",
+    "@fontsource/anek-bangla": "5.3.1",
+    "@fontsource/baloo-da-2": "5.3.1",
+    "@fontsource/hind-siliguri": "5.3.1",
+    "canvas-confetti": "1.9.2",
+    "gsap": "3.12.5",
+    "vue": "3.4.21"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
