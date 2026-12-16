@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+www/
+
+# Generated native project (CI runs `npx cap add android` when absent)
+android/
+
+# Built app
+*.apk
+*.aab
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
