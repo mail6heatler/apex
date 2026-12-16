@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recomp meal plan</title>
+<title>Apex</title>
 <meta name="claude:search" content="A colourful fasting, food and gym tracking dashboard built around Bangladeshi meals with no fish. A greeting with profile and macro progress bars sits beside a live countdown ring, above a grid of meal cards. Each meal opens its own page to tick foods and edit amounts, calories, protein, carbs and fat, with water, workout, badges and a history calendar. Similar to a macro tracker or intermittent fasting app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -657,7 +657,7 @@ body.one .cheat{flex:1 1 0;min-height:0}
 <div class="cq" id="cq">
 <div class="mbk" v-if="ui.menu" @click="ui.menu=false"></div>
 <header class="wrap nav">
- <div class="brand">🥗 <span>Recomp tracker</span></div>
+ <div class="brand">🥗 <span>Apex</span></div>
  <div class="rgt">
  <nav class="links" aria-label="Pages">
   <a href="#today" :class="{on:route.v==='dash'}">📊 <span class="lt">Dashboard</span></a>
@@ -1100,7 +1100,7 @@ body.one .cheat{flex:1 1 0;min-height:0}
  <div class="fprev">{{dr.footYear?'© '+year+' ':''}}<b>{{dr.footName||pd.name||prof.name||'You'}}</b><span v-if="dr.footTag"> · {{dr.footTag}}</span><span v-if="dr.footCredits"> · {{CREDITS}}</span></div>
  <div class="fg">
   <label class="fld">Name shown<input id="s-fn" type="text" maxlength="30" v-model="dr.footName" :placeholder="pd.name||'Your name'"></label>
-  <label class="fld">Tagline<input id="s-ft" type="text" maxlength="60" v-model="dr.footTag" placeholder="Recomp tracker"></label>
+  <label class="fld">Tagline<input id="s-ft" type="text" maxlength="60" v-model="dr.footTag" placeholder="Apex"></label>
  </div>
  <label class="tog"><span>📅 Show the year</span><input type="checkbox" id="s-fy" v-model="dr.footYear"></label>
  <label class="tog"><span>🛠️ Show the "Built with" credits</span><input type="checkbox" id="s-fc" v-model="dr.footCredits"></label>
@@ -1228,7 +1228,7 @@ body.one .cheat{flex:1 1 0;min-height:0}
   <div class="fprev">{{fdr.footYear?'© '+year+' ':''}}<b>{{fdr.footName||prof.name||'You'}}</b><span v-if="fdr.footTag"> · {{fdr.footTag}}</span><span v-if="fdr.footCredits"> · {{CREDITS}}</span></div>
   <div class="fg">
    <label class="fld">Name shown<input id="f-n" type="text" maxlength="30" v-model="fdr.footName" :placeholder="prof.name||'Your name'"></label>
-   <label class="fld">Tagline<input id="f-t" type="text" maxlength="60" v-model="fdr.footTag" placeholder="Recomp tracker"></label>
+   <label class="fld">Tagline<input id="f-t" type="text" maxlength="60" v-model="fdr.footTag" placeholder="Apex"></label>
   </div>
   <label class="tog"><span>📅 Show the year</span><input type="checkbox" id="f-y" v-model="fdr.footYear"></label>
   <label class="tog"><span>🛠️ Show the "Built with" credits<small>Hidden on phones to save space</small></span><input type="checkbox" id="f-c" v-model="fdr.footCredits"></label>
@@ -1362,7 +1362,7 @@ const TPL = [
  post:['{p}, khejur & hung doi with peyara',[['whey',1,'p'],['dates',3,'x'],['hung_doi',200,'p'],['guava',150,'x'],['peanuts',10,'f']]]}}
 ];
 const PRESETS = [{n:'Your numbers',x:1},{n:'Leaner, −10% kcal',x:0.9},{n:'Gain-leaning, +10% kcal',x:1.1},{n:'Low-carb rest day',lc:true}];
-const defaults = ()=>({K:BASE.K,P:BASE.P,C:BASE.C,F:BASE.F,ws:'13:00',we:'00:00',wt:'21:00',wd:90,gym:[true,true,true,true,true,true,false],noBeef:false,noRed:false,noMeat:false,redRice:false,whey:true,bar:true,cr:true,smart:true,water:true,waterGoal:3000,glass:250,ai:true,clockTheme:'shobuj',fastTheme:'moon',ntf:{fast:true,meal:true,gym:true},lead:0,sound:'chime',alarmSound:'bell',vol:0.7,vib:true,alarms:[],tick:true,cheat:true,footName:'',footTag:'Recomp tracker',footYear:true,footCredits:true});
+const defaults = ()=>({K:BASE.K,P:BASE.P,C:BASE.C,F:BASE.F,ws:'13:00',we:'00:00',wt:'21:00',wd:90,gym:[true,true,true,true,true,true,false],noBeef:false,noRed:false,noMeat:false,redRice:false,whey:true,bar:true,cr:true,smart:true,water:true,waterGoal:3000,glass:250,ai:true,clockTheme:'shobuj',fastTheme:'moon',ntf:{fast:true,meal:true,gym:true},lead:0,sound:'chime',alarmSound:'bell',vol:0.7,vib:true,alarms:[],tick:true,cheat:true,footName:'',footTag:'Apex',footYear:true,footCredits:true});
 const pdefaults = ()=>({name:'Shourobh',sex:'',height:null,age:null,weight:null});
 const LKEY = 'bd-recomp-v3';
 

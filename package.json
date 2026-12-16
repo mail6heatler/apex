@@ -1,8 +1,8 @@
 {
-  "name": "recomp-tracker",
+  "name": "apex",
   "version": "1.0.0",
   "private": true,
-  "description": "Shourobh's recomp tracker as an Android app",
+  "description": "Apex — Shourobh's gym and recomp tracker as an Android app",
   "scripts": {
     "prepare-web": "node scripts/prepare-web.mjs"
   },

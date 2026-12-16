@@ -1,33 +1,47 @@
-# Recomp Tracker for Android
+# Apex for Android
 
-This folder is the complete Android app version of the Recomp tracker. GitHub builds the installable APK for you, for free. You never need Android Studio.
+Apex is a gym, meal and body-recomposition tracker: weight, protein, calories, water, steps and workouts, with history and streaks. This repository builds the installable Android APK for you on GitHub, for free. You never need Android Studio.
 
-## Get the APK (about 10 minutes, once)
+## Get the APK
 
-1. Sign in at https://github.com (or create a free account).
-2. Make a new repository: tap **+** → **New repository**, name it `recomp-tracker`, choose **Private**, then **Create repository**.
-3. On the new repository page, tap **uploading an existing file**.
-4. Unzip `RecompTracker-android.zip` on your computer and drag **everything inside the `recomp-app` folder** into the upload box: `assets`, `scripts`, `src`, `.github`, `capacitor.config.json`, `package.json`, `package-lock.json`, `.gitignore`, `README.md`. Then tap **Commit changes**.
-   - Some computers hide folders that start with a dot. If `.github` did not upload, see "If the .github folder is missing" below.
-5. Open the **Actions** tab. A run called **Build Android APK** starts by itself. Wait for the green tick (about 5 to 8 minutes).
-6. Open the **Releases** section on the repository's main page (right side), open the newest **Recomp Tracker build**, and download **RecompTracker.apk**.
+Every push to `main` builds a new APK automatically.
+
+1. Open the **Actions** tab. A run called **Build Android APK** starts by itself. Wait for the green tick (about 5 to 8 minutes).
+2. Open the **Releases** section on the repository's main page (right side), open the newest **Apex build**, and download **Apex.apk**.
    - The APK is also attached to the run in the Actions tab, inside a zip.
 
 ## Install it on your phone
 
-1. Open `RecompTracker.apk` on your Android phone (send it to yourself, or download it straight from GitHub on the phone).
+1. Open `Apex.apk` on your Android phone (send it to yourself, or download it straight from GitHub on the phone).
 2. Android asks to allow installs from this source: tap **Settings**, turn on **Allow from this source**, go back and tap **Install**.
-3. Open **Recomp Tracker** from your home screen.
+3. Open **Apex** from your home screen.
 
 Google Play Protect may say the app is from an unknown developer. That is normal for apps you build yourself: tap **More details** → **Install anyway**.
 
 ## Update the app later
 
-Replace `src/index.html` in the repository with the newest version of the tracker (upload it again and commit). GitHub builds a new APK automatically. Install it over the old one; your data stays on the phone.
+Replace `src/index.html` with the newest version of the tracker and commit. GitHub builds a new APK automatically. Install it over the old one; your data stays on the phone.
 
-## If the .github folder is missing
+## Build it yourself
 
-On the repository page tap **Add file** → **Create new file**, type the name `.github/workflows/build-apk.yml`, paste the contents of that file from the zip, and tap **Commit changes**. The build starts by itself.
+```
+npm ci
+npm run prepare-web     # writes www/ with libraries and fonts packed in
+npx cap add android     # first time only
+npx cap sync android
+cd android && ./gradlew assembleDebug
+```
+
+Needs Node 24, Java 21 and the Android SDK. The GitHub workflow in `.github/workflows/main.yml` does all of this for you.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `src/index.html` | The whole app, one file |
+| `scripts/prepare-web.mjs` | Builds `www/` with vendored libraries and fonts, so the app works offline |
+| `assets/` | Icon and splash images for `capacitor-assets` |
+| `www/` | Build output, not committed |
 
 ## What is different from the claude.ai version
 
