@@ -1118,6 +1118,7 @@ body.one .cheat{flex:1 1 0;min-height:0}
   <p class="mut sm">This replaces everything in the app with the backup.</p>
  </details>
  <p class="mut sm">Rebuilding menus resets each weekday's usual meals to the base plan for your targets and food rules. Your logged days are kept.</p>
+ <p class="mut sm" v-if="upd.current" style="margin-top:14px">Apex v{{upd.current}} · updates install themselves</p>
  <div class="dfoot">
   <button class="btn pri" type="button" @click="saveSet">💾 Save</button>
   <button class="btn" type="button" @click="ui.set=false">Cancel</button>
