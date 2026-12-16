@@ -4,12 +4,29 @@ node_modules/
 # Build output
 www/
 
-# Generated native project (CI runs `npx cap add android` when absent)
-android/
-
 # Built app
 *.apk
 *.aab
+
+# Signing key: NEVER commit. Back up apex-release.p12 somewhere safe --
+# losing it means no phone can install an update over the installed app again.
+*.p12
+*.keystore
+*.jks
+*.base64.txt
+
+# android/ IS committed: it holds the update plugin, manifest and signing
+# config. Only its generated parts are ignored.
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/capacitor.settings.gradle
+android/app/capacitor.build.gradle
 
 # Logs
 npm-debug.log*

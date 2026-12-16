@@ -1,45 +1,75 @@
-# Apex for Android
+# Apex
 
-Apex is a gym, meal and body-recomposition tracker: weight, protein, calories, water, steps and workouts, with history and streaks. This repository builds the installable Android APK for you on GitHub, for free. You never need Android Studio.
+A gym, meal and body-recomposition tracker: weight, protein, calories, water, steps
+and workouts, with history and streaks. It runs as an Android app built from this
+repository — no Android Studio needed.
 
-## Get the APK
+The app updates itself: when a new release is published, Apex offers it the next time
+you open it.
 
-Every push to `main` builds a new APK automatically.
+## Releasing a new version
 
-1. Open the **Actions** tab. A run called **Build Android APK** starts by itself. Wait for the green tick (about 5 to 8 minutes).
-2. Open the **Releases** section on the repository's main page (right side), open the newest **Apex build**, and download **Apex.apk**.
-   - The APK is also attached to the run in the Actions tab, inside a zip.
+1. Change what you want in `src/index.html`.
+2. Bump `version` in `package.json` (`1.0.0` → `1.0.1`).
+3. Commit and push to `main`.
 
-## Install it on your phone
+CI builds a signed APK and publishes it as release `v1.0.1`. Every phone running Apex
+sees the update on its next launch. **The build fails on purpose if you forget step 2**,
+because Android ignores an update whose version has not gone up.
 
-1. Open `Apex.apk` on your Android phone (send it to yourself, or download it straight from GitHub on the phone).
-2. Android asks to allow installs from this source: tap **Settings**, turn on **Allow from this source**, go back and tap **Install**.
-3. Open **Apex** from your home screen.
+`versionCode` is derived from that one version: `1.0.1` → `10001`.
 
-Google Play Protect may say the app is from an unknown developer. That is normal for apps you build yourself: tap **More details** → **Install anyway**.
+## How the update works
 
-## Update the app later
+| Part | Where |
+| --- | --- |
+| Checks GitHub, shows the dialog | `src/index.html` — look for `checkUpdate` |
+| Downloads and opens the installer | `android/app/src/main/java/com/shourobh/apex/ApkUpdaterPlugin.java` |
+| Permission to install | `REQUEST_INSTALL_PACKAGES` in `AndroidManifest.xml` |
 
-Replace `src/index.html` with the newest version of the tracker and commit. GitHub builds a new APK automatically. Install it over the old one; your data stays on the phone.
+On launch the app asks GitHub for the newest release, compares it with the version built
+into the page, and if it is newer shows "Update Apex" with a download bar. Android then
+asks you to confirm, as it does for any app. A failed check is silent: with no internet
+Apex simply works as normal.
+
+## The signing key
+
+Every build is signed with one permanent key, kept in two repository secrets:
+
+- `ANDROID_KEYSTORE_BASE64` — `apex-release.p12`, base64-encoded
+- `ANDROID_KEYSTORE_PASSWORD`
+
+**Keep a backup of `apex-release.p12`.** Android only installs an update signed with the
+same key as the installed app. Lose the key and the only way forward is uninstalling,
+which erases everything logged on the phone. The file is gitignored and must never be
+committed.
+
+## Your data
+
+Everything lives on the phone, in the app's own storage. It does not sync anywhere.
+
+Settings → Data has **📋 Copy my data**, which copies it all out as text, and
+**📥 Restore from a backup**, which puts it back. Copy a backup before anything drastic:
+uninstalling the app erases its storage, and no update can bring that back.
 
 ## Build it yourself
 
 ```
 npm ci
 npm run prepare-web     # writes www/ with libraries and fonts packed in
-npx cap add android     # first time only
 npx cap sync android
-cd android && ./gradlew assembleDebug
+cd android && ./gradlew assembleRelease   # needs APEX_KEYSTORE + APEX_KEYSTORE_PASSWORD
 ```
 
-Needs Node 24, Java 21 and the Android SDK. The GitHub workflow in `.github/workflows/main.yml` does all of this for you.
+Needs Node 24, Java 21 and the Android SDK (compileSdk 37).
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
 | `src/index.html` | The whole app, one file |
-| `scripts/prepare-web.mjs` | Builds `www/` with vendored libraries and fonts, so the app works offline |
+| `scripts/prepare-web.mjs` | Builds `www/`: vendors the libraries and fonts, stamps in the version |
+| `android/` | The native project: update plugin, manifest, signing config |
 | `assets/` | Icon and splash images for `capacitor-assets` |
 | `www/` | Build output, not committed |
 
@@ -47,5 +77,5 @@ Needs Node 24, Java 21 and the Android SDK. The GitHub workflow in `.github/work
 
 - Your data is saved on the phone. It does not sync with the copy on claude.ai.
 - "Describe food to Claude" is off, because it only works inside Claude.
-- Everything else works the same, including offline: fonts and libraries are packed inside the app.
+- Everything else works the same, including offline: fonts and libraries are packed in.
 - Alarms, timers and alerts ring while the app is open, like on the web.

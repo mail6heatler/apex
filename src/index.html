@@ -1111,6 +1111,12 @@ body.one .cheat{flex:1 1 0;min-height:0}
   <button class="btn" type="button" @click="rebuildPlans">🔁 Rebuild weekly menus</button>
   <button class="btn" type="button" style="color:#f43f5e" @click="resetAll">{{ui.rc?'Tap again to erase everything':'🗑️ Reset everything'}}</button>
  </div>
+ <details style="margin-top:12px">
+  <summary class="mut sm" style="cursor:pointer">📥 Restore from a backup</summary>
+  <label class="fld" style="margin-top:8px">Paste the text you copied<textarea id="imp-t" v-model="ui.imp" placeholder='{"prof": …}' style="min-height:120px"></textarea></label>
+  <button class="btn" type="button" @click="importData">📥 Restore my data</button>
+  <p class="mut sm">This replaces everything in the app with the backup.</p>
+ </details>
  <p class="mut sm">Rebuilding menus resets each weekday's usual meals to the base plan for your targets and food rules. Your logged days are kept.</p>
  <div class="dfoot">
   <button class="btn pri" type="button" @click="saveSet">💾 Save</button>
@@ -1256,6 +1262,29 @@ body.one .cheat{flex:1 1 0;min-height:0}
 </transition-group>
 
 <transition name="toast"><div class="toast" v-if="ui.toast" role="status"><span>{{ui.toast}}</span><button v-if="ui.act" type="button" @click="doAct">{{ui.act.label}}</button></div></transition>
+
+<transition name="sheet">
+<div class="sheet" v-if="upd.show" role="dialog" aria-modal="true" aria-label="Update Apex">
+ <div class="shd"><div><h3>⬆️ Update Apex</h3><p>Version {{upd.version}} is ready. You have {{upd.current}}.</p></div><button class="ib" type="button" aria-label="Close" @click="upd.show=false">×</button></div>
+ <div class="sbody">
+  <p class="mut sm" style="white-space:pre-wrap" v-if="upd.notes">{{upd.notes}}</p>
+  <div v-if="upd.stage==='idle'" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+   <button class="btn" type="button" @click="doUpdate">⬇️ Update now</button>
+   <button class="btn" type="button" @click="upd.show=false">Later</button>
+  </div>
+  <div v-else-if="upd.stage==='downloading'" style="margin-top:12px">
+   <p>Downloading… {{upd.percent}}%</p>
+   <div style="height:8px;background:rgba(0,0,0,.12);border-radius:99px;overflow:hidden"><div :style="{width:upd.percent+'%',height:'100%',background:'#16a34a',transition:'width .2s'}"></div></div>
+  </div>
+  <p v-else-if="upd.stage==='installing'" style="margin-top:12px">Opening Android's installer…</p>
+  <div v-if="upd.needPerm" style="margin-top:12px">
+   <p class="mut sm">Android needs your permission for Apex to install apps. Turn it on, then tap Update now again.</p>
+   <button class="btn" type="button" @click="openPerm">Open the setting</button>
+  </div>
+  <p v-if="upd.err" class="mut sm" style="color:#f43f5e;margin-top:10px">{{upd.err}}</p>
+ </div>
+</div>
+</transition>
 </div><!-- /frame -->
 </div>
 
@@ -1778,7 +1807,7 @@ const APP=Vue.createApp({setup(){
   return '🍽️ '+left+(left===1?' meal':' meals')+' to go · '+(pleft?pleft+' g protein left 🥩':'protein goal reached 🥩');});
 
  // ui
- const ui=reactive({foot:false,tools:null,menu:false,set:false,food:null,add:null,tab:'list',q:'',copy:'',toast:'',act:null,rc:false,edit:null,draft:'',emo:false,cell:null});
+ const ui=reactive({foot:false,tools:null,menu:false,set:false,food:null,add:null,tab:'list',q:'',copy:'',toast:'',act:null,rc:false,edit:null,draft:'',emo:false,cell:null,imp:''});
  const route=reactive(parseHash());
  const flashU=ref('');
  const stuck=ref(false);
@@ -2016,6 +2045,69 @@ const APP=Vue.createApp({setup(){
  function rebuildPlans(){const old=clone(plans);DAYS.forEach((_,i)=>{plans[i]=buildPlan(i);});toast('🔁 Weekly menus rebuilt',()=>{plans.splice(0,7,...old);});}
  function resetAll(){if(!ui.rc){ui.rc=true;return;}Object.assign(st,defaults());Object.assign(prof,pdefaults());foods.edits={};foods.custom.splice(0);for(const k of Object.keys(logs))delete logs[k];DAYS.forEach((_,i)=>{plans[i]=buildPlan(i);});ensure(todayKey.value);viewKey.value=todayKey.value;ui.rc=false;ui.set=false;go('today');toast('Everything reset');sweep();}
  const exportData=()=>{ui.set=false;ui.copy=JSON.stringify({prof,st,plans,foods,logs},null,1);};
+
+ // ---- Restoring a backup ----
+ // exportData copies {prof,st,plans,foods,logs} out; this puts it back. Needed
+ // because a change of signing key forces one uninstall, which wipes the phone's
+ // copy of everything.
+ const importData=()=>{
+  const txt=(ui.imp||'').trim();
+  if(!txt){toast('Paste your backup first');return;}
+  let o;
+  try{o=JSON.parse(txt);}catch(e){toast('That is not backup text');return;}
+  if(!o||typeof o!=='object'||(!o.logs&&!o.prof)){toast('That backup is missing its data');return;}
+  try{
+   if(o.prof)Object.assign(prof,o.prof);
+   if(o.st)Object.assign(st,o.st);
+   if(o.plans)Object.assign(plans,o.plans);
+   if(o.foods)Object.assign(foods,o.foods);
+   if(o.logs){Object.keys(logs).forEach(k=>{delete logs[k];});Object.assign(logs,o.logs);}
+   ui.imp='';ui.set=false;toast('✅ Your data is back');
+  }catch(e){toast('Could not restore that backup');}
+ };
+
+ // ---- Updating the Android app ----
+ // The native half is android/app/src/main/java/com/shourobh/apex/ApkUpdaterPlugin.java.
+ // Only runs inside the app: on the web there is no plugin and no stamped version.
+ const APK=(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.ApkUpdater)||null;
+ const upd=reactive({show:false,stage:'idle',percent:0,version:'',current:window.APEX_VERSION||'',notes:'',url:'',err:'',needPerm:false});
+ const verNum=v=>{const p=String(v||'0').split('.').map(x=>parseInt(x,10)||0);return (p[0]||0)*10000+(p[1]||0)*100+(p[2]||0);};
+ const checkUpdate=async()=>{
+  if(!APK||!window.APEX_VERSION)return;
+  try{
+   const r=await fetch('https://api.github.com/repos/mail6heatler/apex/releases/latest',{headers:{accept:'application/vnd.github+json'},cache:'no-store'});
+   if(!r.ok)return;                       // offline, no release yet, or GitHub's hourly cap: stay quiet
+   const rel=await r.json();
+   if(rel.draft||rel.prerelease)return;
+   const v=String(rel.tag_name||'').replace(/^v/,'');
+   if(verNum(v)<=verNum(window.APEX_VERSION))return;
+   const apk=(rel.assets||[]).find(a=>a.name&&a.name.endsWith('.apk'));
+   if(!apk||!String(apk.browser_download_url||'').startsWith('https://github.com/'))return;
+   upd.version=v;upd.url=apk.browser_download_url;
+   upd.notes=String(rel.body||'').trim().slice(0,400);
+   upd.stage='idle';upd.err='';upd.needPerm=false;upd.show=true;
+  }catch(e){}                             // a failed check never bothers the user
+ };
+ const openPerm=async()=>{if(APK)try{await APK.openInstallSettings();}catch(e){}};
+ const doUpdate=async()=>{
+  if(!APK)return;
+  upd.err='';upd.needPerm=false;
+  let h=null;
+  try{
+   const can=await APK.canInstall();
+   if(!can||!can.allowed){upd.needPerm=true;return;}
+   upd.stage='downloading';upd.percent=0;
+   h=await APK.addListener('progress',p=>{upd.percent=(p&&p.percent)||0;});
+   const res=await APK.download({url:upd.url});
+   upd.stage='installing';
+   await APK.install({path:res.path});
+  }catch(e){
+   upd.stage='idle';
+   upd.err=(e&&e.message)?e.message:'The update could not be downloaded';
+  }finally{if(h)try{h.remove();}catch(e){}}
+ };
+ // Checked once a launch, and shown every launch until it is installed.
+ onMounted(()=>{setTimeout(checkUpdate,1500);});
  const closeAll=()=>{ui.menu=false;ui.tools=null;ui.foot=false;ui.set=false;ui.food=null;ui.add=null;ui.copy='';ui.emo=false;ed.open=false;};
 
  // persistence and sync
@@ -2082,7 +2174,8 @@ const APP=Vue.createApp({setup(){
   cellVal,cellEdited,saveDefault,clearOv,mn,mbn,mtag,ed,edT,edL,openEdit,edSave,edDefault,edReset,hist,fut,undo,redo,
   DAYS,DAYF,SN,PRESETS,fmt,hm,hhmm,r0,r1,im,sum,qty,iname,dish,mm,mDone,mPct,eatenOf,dateLabel,dayMon,tickMeal,tickItem,CREDITS,fdr,openFoot,saveFoot,resetFoot,nbars,GR,toggleGym,toggleCr,addGlass,gymShort,resetMeal,planMeal,SOUNDS,play,sfx,quickRest,cheatDay,cheatOn,showNormal,showCheat,cheatLeft,restartLabel,FALL,CSEG,spin,spinWheel,tH,tM,tS,aH,aM,aS,fmtA,WTK,SWN,TMN,AMN,SUBT,swA,swSubA,lapDots,tCol,tWedgeD,tRingD,tKnob,alSelId,selAl,alA,alInTxt,setAmPm,nowHands,wDown,wMove,wUp,setTool,pressFx,toM,askNtf,ntfPerm,alerts,dropAlert,tools,timerTxt,timerLeft,swTxt,swMs,TPRE,tin,setTimer,setCustom,startTimer,pauseTimer,resetTimer,addMin,swToggle,swLap,swReset,addAlarm,delAlarm,almOn,openTools,ring,stopRing,snooze,canHover,hov,hovDown,hovOut,hovMove,hovTap,hovClear,mkClick,hdot,hovAct,ct,ctVars,DIAL,NUMS,STARS,wall,THEMES,vp,vpEff,setView,pline,wdelta,year,mottoGo,
   openFood,swapOpts,swapTo,resetNutrition,removeItem,removeIt,deleteMeal,addMeal,mById,
-  openAdd,addFood,addQuick,estimate,addAi,fitRemaining,openDay,openSet,macroChanged,kcalChanged,applyPreset,saveSet,resetEdit,deleteCustom,rebuildPlans,resetAll,exportData,closeAll,doAct};
+  openAdd,addFood,addQuick,estimate,addAi,fitRemaining,openDay,openSet,macroChanged,kcalChanged,applyPreset,saveSet,resetEdit,deleteCustom,rebuildPlans,resetAll,exportData,closeAll,doAct,
+  upd,doUpdate,openPerm,importData};
 }});
 APP.component('wheel',WHEEL);
 APP.mount('#app');

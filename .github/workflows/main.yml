@@ -2,7 +2,7 @@ name: Build Android APK
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,15 +15,20 @@ jobs:
       - name: Get the code
         uses: actions/checkout@v4
 
-      - name: Put files in their folders
+      - name: Read the version from package.json
+        id: v
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Stop if this version is already released
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p src scripts assets
-          if [ -f index.html ]; then mv index.html src/; fi
-          if [ -f prepare-web.mjs ]; then mv prepare-web.mjs scripts/; fi
-          for f in icon-only.png icon-foreground.png icon-background.png splash.png splash-dark.png; do
-            if [ -f "$f" ]; then mv "$f" assets/; fi
-          done
-          ls -R src scripts assets
+          V="${{ steps.v.outputs.version }}"
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::v$V is already released. Bump \"version\" in package.json."
+            exit 1
+          fi
+          echo "v$V is new. Building."
 
       - name: Set up Node.js 24
         uses: actions/setup-node@v4
@@ -39,9 +44,9 @@ jobs:
 
       - name: Set up the Android SDK
         run: |
-          echo "Android SDK is at $ANDROID_HOME"
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" || true
+          SDK="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDK" --licenses > /dev/null 2>&1 || true
+          "$SDK" "platforms;android-37" "build-tools;35.0.0" || true
 
       - name: Install packages
         run: npm ci
@@ -49,20 +54,39 @@ jobs:
       - name: Build the web app (offline libraries and fonts)
         run: npm run prepare-web
 
-      - name: Create the Android project
+      - name: Put the web app into the Android project
         run: |
-          if [ ! -d android ]; then npx cap add android; fi
-          npx capacitor-assets generate --android
+          npx capacitor-assets generate --android || echo "::warning::Icon generation was skipped."
           npx cap sync android
 
-      - name: Build the APK
-        working-directory: android
+      - name: Build the signed APK
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          APEX_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$APEX_KEYSTORE_PASSWORD" ]; then
+            echo "::error::Signing secrets are missing (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD)."
+            exit 1
+          fi
+          export APEX_KEYSTORE="$RUNNER_TEMP/apex-release.p12"
+          echo "$KEYSTORE_B64" | base64 -d > "$APEX_KEYSTORE"
+          cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon
+          rm -f "$APEX_KEYSTORE"
+
+      - name: Check it really is signed with the release key
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          test -f "$APK" || { echo "::error::No APK was built."; exit 1; }
+          SIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$SIGNER" verify --print-certs "$APK" | grep -i "CN=Apex" || {
+            echo "::error::The APK is not signed with the Apex release key."
+            exit 1
+          }
 
       - name: Name the APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Apex.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk Apex.apk
 
       - name: Upload the APK (Actions tab)
         uses: actions/upload-artifact@v4
@@ -70,10 +94,13 @@ jobs:
           name: Apex-apk
           path: Apex.apk
 
-      - name: Publish the APK (Releases page)
+      - name: Publish the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ github.run_number }}
-          name: Apex build ${{ github.run_number }}
-          body: Download Apex.apk below and open it on your Android phone to install.
+          tag_name: v${{ steps.v.outputs.version }}
+          name: Apex ${{ steps.v.outputs.version }}
+          body: |
+            Open Apex on your phone and it will offer this update by itself.
+
+            To install by hand, download **Apex.apk** below and open it.
           files: Apex.apk

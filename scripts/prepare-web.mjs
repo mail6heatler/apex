@@ -32,6 +32,7 @@ for (const [name, weights] of Object.entries(FONTS)) {
 writeFileSync(`${www}/fonts/fonts.css`, fontCss);
 
 // page
+const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
 let html = readFileSync('src/index.html', 'utf8');
 const swap = (from, to) => {
   if (!html.includes(from)) throw new Error('Not found in page: ' + from);
@@ -42,5 +43,7 @@ swap('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js', 'vendor/gsap.m
 swap('https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.js', 'vendor/confetti.browser.js');
 html = html.replace(/<link[^>]*fonts\.googleapis\.com\/css2[^>]*>/, '<link href="fonts/fonts.css" rel="stylesheet">');
 html = html.replace(/<link rel="preconnect"[^>]*>\s*/g, '');
+// The running build's version, so the app can tell when a release is newer.
+html = html.replace('</head>', `<script>window.APEX_VERSION=${JSON.stringify(version)};</script>\n</head>`);
 writeFileSync(`${www}/index.html`, html);
 console.log('www/ ready');
