@@ -35,3 +35,7 @@ yarn-error.log*
 # OS / editor cruft
 .DS_Store
 Thumbs.db
+
+# The keystore password, written out for you to collect. Delete it once it is in
+# your password manager. NEVER commit it.
+apex-keystore-password.txt
