@@ -59,15 +59,25 @@ jobs:
           npx capacitor-assets generate --android || echo "::warning::Icon generation was skipped."
           npx cap sync android
 
+      - name: SECRET CHECK - ANDROID_KEYSTORE_BASE64 is set
+        env:
+          V: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$V" || { echo "::error::The secret ANDROID_KEYSTORE_BASE64 is empty or missing."; exit 1; }
+          echo "It is set, ${#V} characters."
+
+      - name: SECRET CHECK - ANDROID_KEYSTORE_PASSWORD is set
+        env:
+          V: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          test -n "$V" || { echo "::error::The secret ANDROID_KEYSTORE_PASSWORD is empty or missing."; exit 1; }
+          echo "It is set, ${#V} characters."
+
       - name: Build the signed APK
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           APEX_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_B64" ] || [ -z "$APEX_KEYSTORE_PASSWORD" ]; then
-            echo "::error::Signing secrets are missing (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD)."
-            exit 1
-          fi
           export APEX_KEYSTORE="$RUNNER_TEMP/apex-release.p12"
           echo "$KEYSTORE_B64" | base64 -d > "$APEX_KEYSTORE"
           cd android
