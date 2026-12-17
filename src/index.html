@@ -662,6 +662,48 @@ body.one .cheat{flex:1 1 0;min-height:0}
 .dfoot{position:sticky;bottom:0;background:var(--card);padding:14px 0 20px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px}
 .syncl{display:flex;align-items:center;gap:8px;font-size:15px}
 .syncl i{width:10px;height:10px;border-radius:50%;background:var(--cc)}.syncl i.ok{background:#22c55e}
+/* Settings, folded into sections */
+.sct{border:1px solid var(--line);border-radius:18px;margin-top:10px;overflow:hidden}
+.sch{display:flex;width:100%;align-items:center;gap:10px;padding:13px 14px;background:none;border:0;cursor:pointer;text-align:left;min-height:58px}
+.sct.op .sch{background:var(--soft);border-bottom:1px solid var(--line)}
+.chv{width:20px;height:20px;flex:none;color:var(--mut);transition:transform .26s cubic-bezier(.2,.8,.25,1)}
+.sct.op .chv{transform:rotate(90deg)}
+.stt{flex:1;min-width:0}
+.stt b{display:block;font-family:'Anek Bangla','Hind Siliguri',system-ui,sans-serif;font-size:19px;font-weight:700;line-height:1.15}
+.stt small{display:block;font-size:13px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sct.op .stt small{white-space:normal}
+.scb{padding:12px 14px 16px}
+.scb>:first-child{margin-top:0}
+/* Targets */
+.tgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@container app (max-width:860px){.tgrid{grid-template-columns:1fr}}
+.tnote{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--ct);border-radius:18px;padding:14px;margin-bottom:14px;font-size:15px}
+.tnote span{flex:1;min-width:200px}
+.trow{padding:11px 0;border-bottom:1px solid var(--line)}
+.trow:first-child{padding-top:2px}
+.trow:last-child{border-bottom:0;padding-bottom:2px}
+.tl1{display:flex;align-items:baseline;gap:10px}
+.tl2{display:flex;align-items:center;gap:8px;margin-top:2px;min-height:26px}
+.tnm{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnm:disabled{cursor:default}
+.tvl{flex:none;font-family:'Anek Bangla','Hind Siliguri',system-ui,sans-serif;font-weight:800;font-size:21px;color:var(--teal);white-space:nowrap}
+.trow.bad .tvl{color:var(--coral);font-size:14px;font-weight:700}
+.tfx{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:var(--mut);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tfx.lit{font-family:inherit;font-size:13px;font-style:italic}
+.ttag{flex:none;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.tdel,.trs{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--mut);cursor:pointer;font-size:17px;line-height:1}
+.tdel:hover,.trs:hover{background:var(--soft);color:var(--ink)}
+.tin{width:100%;min-height:42px;border-radius:12px;border:1px solid var(--teal2);background:var(--soft);padding:0 10px;font-size:15px}
+.tmono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.twarn{margin-top:9px;background:var(--ct);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
+.twarn>div{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.btn.sm{min-height:36px;padding:0 13px;font-size:14px}
+.tuse{margin-top:10px;background:var(--gt);border-radius:16px;padding:13px}
+.tuse small{display:block;margin-top:8px;line-height:1.45}
+.tprev{min-height:30px;margin:8px 0 2px;font-size:15px;color:var(--mut)}
+.tprev b{font-family:'Anek Bangla','Hind Siliguri',system-ui,sans-serif;font-size:22px;color:var(--teal)}
+.tprev.err{color:var(--coral)}
+.tgrid code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--soft);padding:1px 5px;border-radius:5px}
 .page-enter-active{transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .page-leave-active{transition:opacity .15s,transform .15s}
 .page-enter-from{opacity:0;transform:translateX(40px)}
@@ -927,6 +969,7 @@ body.one .cheat{flex:1 1 0;min-height:0}
  <nav class="links" aria-label="Pages">
   <a href="#today" :class="{on:route.v==='dash'}">📊 <span class="lt">Dashboard</span></a>
   <a href="#meals" :class="{on:route.v==='meals'||route.v==='meal'}">🍱 <span class="lt">Meals</span></a>
+  <a href="#targets" :class="{on:route.v==='tgt'}">🎯 <span class="lt">Targets</span></a>
   <a href="#history" :class="{on:route.v==='hist'}">📈 <span class="lt">History</span></a>
   <a href="#today" @click.prevent="openSet">⚙️ <span class="lt">Settings</span></a>
  </nav>
@@ -936,6 +979,7 @@ body.one .cheat{flex:1 1 0;min-height:0}
   <nav class="mmenu" v-if="ui.menu" aria-label="Pages">
    <a href="#today" :class="{on:route.v==='dash'}" @click="ui.menu=false">📊 Dashboard</a>
    <a href="#meals" :class="{on:route.v==='meals'||route.v==='meal'}" @click="ui.menu=false">🍱 Meals</a>
+   <a href="#targets" :class="{on:route.v==='tgt'}" @click="ui.menu=false">🎯 Targets</a>
    <a href="#history" :class="{on:route.v==='hist'}" @click="ui.menu=false">📈 History</a>
    <a href="#today" @click.prevent="ui.menu=false;openSet()">⚙️ Settings</a>
   </nav>
@@ -1132,6 +1176,70 @@ body.one .cheat{flex:1 1 0;min-height:0}
 </main>
 
 <!-- HISTORY -->
+<!-- TARGETS -->
+<main v-else-if="route.v==='tgt'" key="tgt" class="wrap">
+ <div class="sh" style="margin-top:6px">
+  <h2>🎯 Targets</h2>
+  <p class="mut" style="margin:0">Worked out from your weight and height · tap any row to change it</p>
+ </div>
+ <div class="tnote" v-if="!curW||!prof.height">
+  <span>⚠️ Add your weight and height and every row below fills in.</span>
+  <button class="btn" type="button" @click="openSet">⚙️ Open Settings</button>
+ </div>
+ <div class="tgrid">
+  <div class="panel">
+   <div class="trow" v-for="r in tgtRows" :key="r.id" :class="{bad:tcalc.out[r.id]&&tcalc.out[r.id].bad}">
+    <div class="tl1" @mousedown="tgNoSteal">
+     <input v-if="tg.edit&&tg.edit.id===r.id&&tg.edit.f==='name'" id="tgi" class="tin" v-model="tg.draft" maxlength="40"
+       @keydown.enter.prevent="tgKeep()" @keydown.esc.prevent="tg.edit=null" @blur="tgBlur(r.id,'name')">
+     <template v-else>
+      <button class="tnm" type="button" :disabled="r.pro" :title="r.pro?'':'Rename'"
+        @pointerdown="tgOpen(r.id,'name',r.n)" @click="tgOpen(r.id,'name',r.n)">{{r.n}}</button>
+      <span class="tvl">{{tcalc.out[r.id]?tcalc.out[r.id].v:''}}</span>
+     </template>
+    </div>
+    <div class="tl2" @mousedown="tgNoSteal">
+     <input v-if="tg.edit&&tg.edit.id===r.id&&tg.edit.f==='src'" id="tgi" class="tin tmono" v-model="tg.draft" spellcheck="false"
+       :inputmode="r.pro?'decimal':'text'" :placeholder="r.pro?'A number':'=Weight*2, or a plain number'"
+       @keydown.enter.prevent="tgKeep()" @keydown.esc.prevent="tg.edit=null" @blur="tgBlur(r.id,'src')">
+     <template v-else>
+      <button class="tfx" :class="{lit:String(r.s).charAt(0)!=='='}" type="button" title="Edit"
+        @pointerdown="tgOpen(r.id,'src',r.s)" @click="tgOpen(r.id,'src',r.s)">{{String(r.s).charAt(0)==='='?r.s:(r.pro?'from your Profile — tap to change':'set by you — tap to change')}}</button>
+      <span class="ttag" v-if="r.pro">Profile</span>
+      <template v-else>
+       <button class="trs" type="button" v-if="tgChanged(r.id)" title="Back to the original" :aria-label="'Reset '+r.n" @click="tgReset(r.id)">↩</button>
+       <button class="tdel" type="button" :aria-label="'Delete '+r.n" @click="tgDel(r.id)">×</button>
+      </template>
+     </template>
+    </div>
+    <div class="twarn" v-if="tg.warn===r.id">
+     {{tgDeps(r).join(' and ')}} {{tgDeps(r).length>1?'use':'uses'}} this row. Delete it and {{tgDeps(r).length>1?'they':'it'}} will show #NAME?.
+     <div><button class="btn sm" type="button" @click="tgDel(r.id)">Delete anyway</button><button class="btn sm" type="button" @click="tg.warn=null">Keep it</button></div>
+    </div>
+    <div class="tuse" v-if="r.id==='kcal'&&tgKcal">
+     <button class="btn pri" type="button" @click="tgUseKcal">🔥 Use {{tgKcal}} kcal as my daily target</button>
+     <small class="mut">Settings works its own figure out from your sex, height, age and weight and has <b>{{r0(st.K)}}</b>. This row is bodyweight × 22–24. Two different methods, neither wrong — moving one across is your call.</small>
+    </div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <h3>Add a target</h3>
+   <p class="mut sm" style="margin:6px 0 12px">Start with <code>=</code> for a formula, or type a plain number for a target you set yourself.</p>
+   <div class="fg">
+    <label class="fld">Name<input type="text" maxlength="40" v-model="tgNew.n" placeholder="Creatine"></label>
+    <label class="fld">Value or formula<input class="tmono" type="text" spellcheck="false" v-model="tgNew.s" placeholder="=ROUND(Weight*0.075,1)"></label>
+   </div>
+   <p class="tprev" :class="{err:!tgPrev.ok}"><template v-if="tgPrev.ok">= <b>{{tgPrev.v}}</b></template><template v-else>{{tgPrev.v}}</template></p>
+   <div class="chips">
+    <button v-for="r in tgtRows" :key="'c'+r.id" type="button" class="chip" @click="tgPick(r.n)">{{tgRef(r.n)}}</button>
+   </div>
+   <button class="btn pri" type="button" style="margin-top:12px" :disabled="!tgPrev.ok" @click="tgAdd">➕ Add this target</button>
+   <p class="mut sm" style="margin-top:16px">Rows can use each other by name, in any order. Functions: ROUND, ROUNDUP, ROUNDDOWN, INT, ABS, SQRT, FLOOR, CEILING, MIN, MAX, IF, AND, OR. Join text with <code>&amp;</code>.</p>
+  </div>
+ </div>
+</main>
+
 <main v-else-if="route.v==='hist'" key="hist" class="wrap">
  <div class="sh" style="margin-top:6px"><h2>📈 History</h2><p class="mut" style="margin:0">Last 5 weeks · tap a day</p></div>
  <div class="hgrid">
@@ -1280,109 +1388,149 @@ body.one .cheat{flex:1 1 0;min-height:0}
 <transition name="slide">
 <aside class="drawer" v-if="ui.set" role="dialog" aria-modal="true" aria-label="Settings">
  <div class="dh"><h2>⚙️ Settings</h2><button class="ib" type="button" aria-label="Close" @click="ui.set=false">×</button></div>
- <h4>👤 Profile</h4>
- <div class="fg">
-  <label class="fld">Name<input id="p-n" type="text" v-model="pd.name" maxlength="30"></label>
-  <label class="fld">Sex (for the calorie estimate)<select id="p-s" v-model="pd.sex"><option value="">Not set</option><option value="m">Male</option><option value="f">Female</option></select></label>
-  <label class="fld">Height (cm)<input id="p-h" type="number" step="1" v-model.number="pd.height"></label>
-  <label class="fld">Age (years)<input id="p-a" type="number" step="1" v-model.number="pd.age"></label>
-  <label class="fld">Today's weight (kg)<input id="p-w" type="number" step="0.1" inputmode="decimal" v-model.number="pd.weight"></label>
- </div>
- <p class="mut sm">Saving a new weight logs it for today, so History keeps your trend.</p>
- <h4>🎯 Daily targets</h4>
- <div class="sugg" v-if="est">
-  <b>📐 From your profile</b><br>
-  Maintenance is about <b>{{r0(est.maint)}} kcal</b> for {{est.days}} training days a week. A recomp usually sits at or a little below it; this estimate suggests <b>{{r0(est.k)}} kcal</b> with <b>{{est.p}} g</b> protein (2 g per kg).
-  <div style="margin-top:8px"><button class="btn pri" type="button" @click="applyEst">Use these targets</button></div>
-  <small class="mut">An estimate from the Mifflin-St Jeor formula. Your own numbers stay until you tap the button.</small>
- </div>
- <p class="mut sm" v-else>Add sex, height, age and weight to see an estimate of your maintenance calories.</p>
- <div class="chips" style="margin-bottom:10px"><button v-for="p in PRESETS" :key="p.n" type="button" class="chip" @click="applyPreset(p)">{{p.n}}</button></div>
- <div class="fg">
-  <label class="fld">🔥 Calories (kcal)<input id="t-k" type="number" step="10" v-model.number="dr.K" @change="kcalChanged"></label>
-  <label class="fld">🥩 Protein (g)<input id="t-p" type="number" step="1" v-model.number="dr.P" @input="macroChanged"></label>
-  <label class="fld">🍚 Carbs (g)<input id="t-c" type="number" step="1" v-model.number="dr.C" @input="macroChanged"></label>
-  <label class="fld">🥑 Fat (g)<input id="t-f" type="number" step="1" v-model.number="dr.F" @input="macroChanged"></label>
- </div>
- <p class="mut sm">Change calories and carbs and fat rescale with protein held. Change a macro and calories follow.</p>
- <h4>⏳ Fasting and training</h4>
- <div class="fg">
-  <label class="fld">Break-fast (fast ends)<input id="t-ws" type="time" v-model="dr.ws"></label>
-  <label class="fld">Last bite (fast starts)<input id="t-we" type="time" v-model="dr.we"></label>
-  <label class="fld">Workout starts<input id="t-wt" type="time" v-model="dr.wt"></label>
-  <label class="fld">Workout length<select id="t-wd" v-model.number="dr.wd"><option v-for="m in [45,60,75,90,105,120]" :key="m" :value="m">{{m}} min</option></select></label>
- </div>
- <p class="mut sm">{{hm(dfast)}} fast · {{hm(1440-dfast)}} eating window. Meals with automatic times move with these.</p>
- <div class="fld" style="margin-top:10px">🏋️ Training days
-  <div class="gd"><button v-for="(d,i) in DAYS" :key="d" type="button" :aria-pressed="dr.gym[i]?'true':'false'" @click="dr.gym[i]=!dr.gym[i]">{{d}}</button></div>
- </div>
- <label class="tog" style="margin-top:10px"><span>🎉 Cheat day on rest days<small>Rest days become a fully free day: party page, no fasting, no meal alerts.</small></span><input type="checkbox" id="x-cd" v-model="dr.cheat"></label>
- <h4>🕰️ Clock</h4>
- <div class="thm" role="group" aria-label="Clock theme">
-  <button v-for="(t,k) in THEMES" :key="k" type="button" :aria-pressed="dr.clockTheme===k?'true':'false'" @click="dr.clockTheme=k">
-   <span class="sw" :style="{background:t.face,boxShadow:'inset 0 0 0 6px '+t.track}"><i :style="{background:t.eat}"></i><b :style="{background:t.hand}"></b></span>{{t.e}} {{t.n}}
-  </button>
- </div>
- <p class="lockl">🔒 🏋️ <b>Gym look: Iron</b> switches on by itself during gym time{{schedT.W!==null?' ('+gymShort+')':''}} and can't be changed.</p>
- <label class="fld" style="margin-top:10px">🌙 Clock look while fasting<select id="c-ft" v-model="dr.fastTheme"><option value="moon">🌙 Moonlight (default)</option><option value="same">Keep my clock theme</option><option v-for="(t,k) in THEMES" :key="k" :value="k">{{t.e}} {{t.n}}</option></select></label>
- <h4>🔔 Alerts and sounds</h4>
- <label class="tog"><span>🌙 Fast starts and ends</span><input type="checkbox" id="n-f" v-model="dr.ntf.fast"></label>
- <label class="tog"><span>🍽️ Meal times</span><input type="checkbox" id="n-m" v-model="dr.ntf.meal"></label>
- <label class="tog"><span>🏋️ Gym start and end</span><input type="checkbox" id="n-g" v-model="dr.ntf.gym"></label>
- <label class="tog"><span>📳 Vibrate on phones<small>Android only; iPhones don't allow it</small></span><input type="checkbox" id="n-v" v-model="dr.vib"></label>
- <div class="fg" style="margin-top:10px">
-  <label class="fld">⏳ Heads-up before meals and gym<select id="n-l" v-model.number="dr.lead"><option :value="0">Only at the time</option><option :value="5">Also 5 min before</option><option :value="10">Also 10 min before</option><option :value="15">Also 15 min before</option><option :value="30">Also 30 min before</option></select></label>
-  <label class="fld">🔊 Volume {{Math.round(dr.vol*100)}}%<input id="n-vol" type="range" min="0" max="1" step="0.05" v-model.number="dr.vol"></label>
-  <label class="fld">Alert sound<span class="sndr"><select id="n-s" v-model="dr.sound"><option v-for="(x,k) in SOUNDS" :key="k" :value="k">{{x.n}}</option></select><button type="button" class="ib" aria-label="Play alert sound" @click="play(dr.sound,dr.vol)">▶</button></span></label>
-  <label class="fld">Alarm and timer sound<span class="sndr"><select id="n-as" v-model="dr.alarmSound"><option v-for="(x,k) in SOUNDS" :key="k" :value="k">{{x.n}}</option></select><button type="button" class="ib" aria-label="Play alarm sound" @click="play(dr.alarmSound,dr.vol)">▶</button></span></label>
- </div>
- <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px">
-  <button class="btn" type="button" @click="askNtf">🔔 Allow system notifications</button>
-  <span class="mut sm">{{ntfPerm==='granted'?'On':ntfPerm==='denied'?'Blocked by the browser':ntfPerm==='unsupported'?'Not supported here':'Not asked yet'}}</span>
- </div>
- <p class="mut sm">Alerts, alarms and timers only ring while this page is open. Browsers keep sound off until you tap the page once. For an alarm you can't miss, also set one on your phone.</p>
- <h4>🥗 Food rules</h4>
- <label class="tog"><span>🐄 No beef</span><input type="checkbox" id="r-nb" v-model="dr.noBeef"></label>
- <label class="tog"><span>🥩 No red meat<small>Beef and khashi</small></span><input type="checkbox" id="r-nr" v-model="dr.noRed"></label>
- <label class="tog"><span>🌱 Meat-free<small>Eggs, dairy, soya and dal</small></span><input type="checkbox" id="r-nm" v-model="dr.noMeat"></label>
- <label class="tog"><span>🍚 Red or brown rice instead of white</span><input type="checkbox" id="r-rr" v-model="dr.redRice"></label>
- <label class="tog"><span>🥤 Use whey protein</span><input type="checkbox" id="r-wh" v-model="dr.whey"></label>
- <label class="tog"><span>🍫 Use protein bars</span><input type="checkbox" id="r-pb" v-model="dr.bar"></label>
- <h4>✨ Features</h4>
- <label class="tog"><span>🧠 Smart portions<small>When you swap a food, re-fit today's unticked portions to your targets</small></span><input type="checkbox" id="x-sm" v-model="dr.smart"></label>
- <label class="tog"><span>💧 Water tracker</span><input type="checkbox" id="x-w" v-model="dr.water"></label>
- <div class="fg" v-if="dr.water" style="margin:10px 0">
-  <label class="fld">Daily goal (ml)<input id="x-wg" type="number" step="250" v-model.number="dr.waterGoal"></label>
-  <label class="fld">Glass size (ml)<select id="x-gs" v-model.number="dr.glass"><option :value="200">200 ml</option><option :value="250">250 ml</option><option :value="300">300 ml</option><option :value="500">500 ml</option></select></label>
- </div>
- <label class="tog"><span>🧪 Creatine reminder</span><input type="checkbox" id="x-cr" v-model="dr.cr"></label>
- <label class="tog"><span>✨ Describe food to Claude<small>Type what you ate and Claude estimates its nutrition. Uses your Claude usage; asks permission the first time.</small></span><input type="checkbox" id="x-ai" v-model="dr.ai"></label>
- <h4>⭐ My foods</h4>
- <div v-if="!foods.custom.length&&!editedIds.length" class="mut sm">Foods you create or defaults you change show up here.</div>
- <div class="mf" v-for="c in foods.custom" :key="c.id"><div><b>{{c.n}}</b><small>per {{c.per}} {{c.u}} · {{c.k}} kcal · P {{c.p}} · C {{c.c}} · F {{c.f}}</small></div><button class="btn" type="button" @click="deleteCustom(c.id)">Delete</button></div>
- <div class="mf" v-for="id in editedIds" :key="id"><div><b>{{FE[id]}} {{FD[id].n}}</b><small>your default · {{r1(FD[id].k)}} kcal · P {{r1(FD[id].p)}} · C {{r1(FD[id].c)}} · F {{r1(FD[id].f)}} per {{FD[id].per}} {{FD[id].u}}</small></div><button class="btn" type="button" @click="resetEdit(id)">Reset</button></div>
- <h4>🧾 Footer</h4>
- <div class="fprev">{{dr.footYear?'© '+year+' ':''}}<b>{{dr.footName||pd.name||prof.name||'You'}}</b><span v-if="dr.footTag"> · {{dr.footTag}}</span><span v-if="dr.footCredits"> · {{CREDITS}}</span></div>
- <div class="fg">
-  <label class="fld">Name shown<input id="s-fn" type="text" maxlength="30" v-model="dr.footName" :placeholder="pd.name||'Your name'"></label>
-  <label class="fld">Tagline<input id="s-ft" type="text" maxlength="60" v-model="dr.footTag" placeholder="Apex"></label>
- </div>
- <label class="tog"><span>📅 Show the year</span><input type="checkbox" id="s-fy" v-model="dr.footYear"></label>
- <label class="tog"><span>🛠️ Show the "Built with" credits</span><input type="checkbox" id="s-fc" v-model="dr.footCredits"></label>
- <h4>💾 Data</h4>
- <div class="syncl"><i :class="{ok:sync.s==='synced'}"></i>{{syncText}}</div>
- <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
-  <button class="btn" type="button" @click="exportData">📋 Copy my data</button>
-  <button class="btn" type="button" @click="rebuildPlans">🔁 Rebuild weekly menus</button>
-  <button class="btn" type="button" style="color:#f43f5e" @click="resetAll">{{ui.rc?'Tap again to erase everything':'🗑️ Reset everything'}}</button>
- </div>
- <details style="margin-top:12px">
-  <summary class="mut sm" style="cursor:pointer">📥 Restore from a backup</summary>
-  <label class="fld" style="margin-top:8px">Paste the text you copied<textarea id="imp-t" v-model="ui.imp" placeholder='{"prof": …}' style="min-height:120px"></textarea></label>
-  <button class="btn" type="button" @click="importData">📥 Restore my data</button>
-  <p class="mut sm">This replaces everything in the app with the backup.</p>
- </details>
- <p class="mut sm">Rebuilding menus resets each weekday's usual meals to the base plan for your targets and food rules. Your logged days are kept.</p>
+ <section class="sct" :class="{op:sec.prof}">
+  <button class="sch" type="button" :aria-expanded="sec.prof?'true':'false'" @click="sec.prof=!sec.prof"><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="stt"><b>👤 Profile</b><small>Name, sex, height, age, today’s weight</small></span></button>
+  <div class="scb" v-show="sec.prof">
+   <div class="fg">
+    <label class="fld">Name<input id="p-n" type="text" v-model="pd.name" maxlength="30"></label>
+    <label class="fld">Sex (for the calorie estimate)<select id="p-s" v-model="pd.sex"><option value="">Not set</option><option value="m">Male</option><option value="f">Female</option></select></label>
+    <label class="fld">Height (cm)<input id="p-h" type="number" step="1" v-model.number="pd.height"></label>
+    <label class="fld">Age (years)<input id="p-a" type="number" step="1" v-model.number="pd.age"></label>
+    <label class="fld">Today's weight (kg)<input id="p-w" type="number" step="0.1" inputmode="decimal" v-model.number="pd.weight"></label>
+   </div>
+   <p class="mut sm">Saving a new weight logs it for today, so History keeps your trend.</p>
+  </div>
+ </section>
+ <section class="sct" :class="{op:sec.macros}">
+  <button class="sch" type="button" :aria-expanded="sec.macros?'true':'false'" @click="sec.macros=!sec.macros"><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="stt"><b>🎯 Daily macros</b><small>Calories, protein, carbs and fat</small></span></button>
+  <div class="scb" v-show="sec.macros">
+   <div class="sugg" v-if="est">
+    <b>📐 From your profile</b><br>
+    Maintenance is about <b>{{r0(est.maint)}} kcal</b> for {{est.days}} training days a week. A recomp usually sits at or a little below it; this estimate suggests <b>{{r0(est.k)}} kcal</b> with <b>{{est.p}} g</b> protein (2 g per kg).
+    <div style="margin-top:8px"><button class="btn pri" type="button" @click="applyEst">Use these targets</button></div>
+    <small class="mut">An estimate from the Mifflin-St Jeor formula. Your own numbers stay until you tap the button.</small>
+   </div>
+   <p class="mut sm" v-else>Add sex, height, age and weight to see an estimate of your maintenance calories.</p>
+   <div class="chips" style="margin-bottom:10px"><button v-for="p in PRESETS" :key="p.n" type="button" class="chip" @click="applyPreset(p)">{{p.n}}</button></div>
+   <div class="fg">
+    <label class="fld">🔥 Calories (kcal)<input id="t-k" type="number" step="10" v-model.number="dr.K" @change="kcalChanged"></label>
+    <label class="fld">🥩 Protein (g)<input id="t-p" type="number" step="1" v-model.number="dr.P" @input="macroChanged"></label>
+    <label class="fld">🍚 Carbs (g)<input id="t-c" type="number" step="1" v-model.number="dr.C" @input="macroChanged"></label>
+    <label class="fld">🥑 Fat (g)<input id="t-f" type="number" step="1" v-model.number="dr.F" @input="macroChanged"></label>
+   </div>
+   <p class="mut sm">Change calories and carbs and fat rescale with protein held. Change a macro and calories follow.</p>
+  </div>
+ </section>
+ <section class="sct" :class="{op:sec.fast}">
+  <button class="sch" type="button" :aria-expanded="sec.fast?'true':'false'" @click="sec.fast=!sec.fast"><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="stt"><b>⏳ Fasting and training</b><small>Eating window, workout time, training days</small></span></button>
+  <div class="scb" v-show="sec.fast">
+   <div class="fg">
+    <label class="fld">Break-fast (fast ends)<input id="t-ws" type="time" v-model="dr.ws"></label>
+    <label class="fld">Last bite (fast starts)<input id="t-we" type="time" v-model="dr.we"></label>
+    <label class="fld">Workout starts<input id="t-wt" type="time" v-model="dr.wt"></label>
+    <label class="fld">Workout length<select id="t-wd" v-model.number="dr.wd"><option v-for="m in [45,60,75,90,105,120]" :key="m" :value="m">{{m}} min</option></select></label>
+   </div>
+   <p class="mut sm">{{hm(dfast)}} fast · {{hm(1440-dfast)}} eating window. Meals with automatic times move with these.</p>
+   <div class="fld" style="margin-top:10px">🏋️ Training days
+    <div class="gd"><button v-for="(d,i) in DAYS" :key="d" type="button" :aria-pressed="dr.gym[i]?'true':'false'" @click="dr.gym[i]=!dr.gym[i]">{{d}}</button></div>
+   </div>
+   <label class="tog" style="margin-top:10px"><span>🎉 Cheat day on rest days<small>Rest days become a fully free day: party page, no fasting, no meal alerts.</small></span><input type="checkbox" id="x-cd" v-model="dr.cheat"></label>
+  </div>
+ </section>
+ <section class="sct" :class="{op:sec.clock}">
+  <button class="sch" type="button" :aria-expanded="sec.clock?'true':'false'" @click="sec.clock=!sec.clock"><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="stt"><b>🕰️ Clock</b><small>Clock theme and the fasting look</small></span></button>
+  <div class="scb" v-show="sec.clock">
+   <div class="thm" role="group" aria-label="Clock theme">
+    <button v-for="(t,k) in THEMES" :key="k" type="button" :aria-pressed="dr.clockTheme===k?'true':'false'" @click="dr.clockTheme=k">
+     <span class="sw" :style="{background:t.face,boxShadow:'inset 0 0 0 6px '+t.track}"><i :style="{background:t.eat}"></i><b :style="{background:t.hand}"></b></span>{{t.e}} {{t.n}}
+    </button>
+   </div>
+   <p class="lockl">🔒 🏋️ <b>Gym look: Iron</b> switches on by itself during gym time{{schedT.W!==null?' ('+gymShort+')':''}} and can't be changed.</p>
+   <label class="fld" style="margin-top:10px">🌙 Clock look while fasting<select id="c-ft" v-model="dr.fastTheme"><option value="moon">🌙 Moonlight (default)</option><option value="same">Keep my clock theme</option><option v-for="(t,k) in THEMES" :key="k" :value="k">{{t.e}} {{t.n}}</option></select></label>
+  </div>
+ </section>
+ <section class="sct" :class="{op:sec.alert}">
+  <button class="sch" type="button" :aria-expanded="sec.alert?'true':'false'" @click="sec.alert=!sec.alert"><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="stt"><b>🔔 Alerts and sounds</b><small>Fast, meals and gym alerts, volume, sound</small></span></button>
+  <div class="scb" v-show="sec.alert">
+   <label class="tog"><span>🌙 Fast starts and ends</span><input type="checkbox" id="n-f" v-model="dr.ntf.fast"></label>
+   <label class="tog"><span>🍽️ Meal times</span><input type="checkbox" id="n-m" v-model="dr.ntf.meal"></label>
+   <label class="tog"><span>🏋️ Gym start and end</span><input type="checkbox" id="n-g" v-model="dr.ntf.gym"></label>
+   <label class="tog"><span>📳 Vibrate on phones<small>Android only; iPhones don't allow it</small></span><input type="checkbox" id="n-v" v-model="dr.vib"></label>
+   <div class="fg" style="margin-top:10px">
+    <label class="fld">⏳ Heads-up before meals and gym<select id="n-l" v-model.number="dr.lead"><option :value="0">Only at the time</option><option :value="5">Also 5 min before</option><option :value="10">Also 10 min before</option><option :value="15">Also 15 min before</option><option :value="30">Also 30 min before</option></select></label>
+    <label class="fld">🔊 Volume {{Math.round(dr.vol*100)}}%<input id="n-vol" type="range" min="0" max="1" step="0.05" v-model.number="dr.vol"></label>
+    <label class="fld">Alert sound<span class="sndr"><select id="n-s" v-model="dr.sound"><option v-for="(x,k) in SOUNDS" :key="k" :value="k">{{x.n}}</option></select><button type="button" class="ib" aria-label="Play alert sound" @click="play(dr.sound,dr.vol)">▶</button></span></label>
+    <label class="fld">Alarm and timer sound<span class="sndr"><select id="n-as" v-model="dr.alarmSound"><option v-for="(x,k) in SOUNDS" :key="k" :value="k">{{x.n}}</option></select><button type="button" class="ib" aria-label="Play alarm sound" @click="play(dr.alarmSound,dr.vol)">▶</button></span></label>
+   </div>
+   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px">
+    <button class="btn" type="button" @click="askNtf">🔔 Allow system notifications</button>
+    <span class="mut sm">{{ntfPerm==='granted'?'On':ntfPerm==='denied'?'Blocked by the browser':ntfPerm==='unsupported'?'Not supported here':'Not asked yet'}}</span>
+   </div>
+   <p class="mut sm">Alerts, alarms and timers only ring while this page is open. Browsers keep sound off until you tap the page once. For an alarm you can't miss, also set one on your phone.</p>
+  </div>
+ </section>
+ <section class="sct" :class="{op:sec.rules}">
+  <button class="sch" type="button" :aria-expanded="sec.rules?'true':'false'" @click="sec.rules=!sec.rules"><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="stt"><b>🥗 Food rules</b><small>No beef, no red meat, meat-free, whey, bars</small></span></button>
+  <div class="scb" v-show="sec.rules">
+   <label class="tog"><span>🐄 No beef</span><input type="checkbox" id="r-nb" v-model="dr.noBeef"></label>
+   <label class="tog"><span>🥩 No red meat<small>Beef and khashi</small></span><input type="checkbox" id="r-nr" v-model="dr.noRed"></label>
+   <label class="tog"><span>🌱 Meat-free<small>Eggs, dairy, soya and dal</small></span><input type="checkbox" id="r-nm" v-model="dr.noMeat"></label>
+   <label class="tog"><span>🍚 Red or brown rice instead of white</span><input type="checkbox" id="r-rr" v-model="dr.redRice"></label>
+   <label class="tog"><span>🥤 Use whey protein</span><input type="checkbox" id="r-wh" v-model="dr.whey"></label>
+   <label class="tog"><span>🍫 Use protein bars</span><input type="checkbox" id="r-pb" v-model="dr.bar"></label>
+  </div>
+ </section>
+ <section class="sct" :class="{op:sec.feat}">
+  <button class="sch" type="button" :aria-expanded="sec.feat?'true':'false'" @click="sec.feat=!sec.feat"><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="stt"><b>✨ Features</b><small>Smart portions, water, creatine, Claude</small></span></button>
+  <div class="scb" v-show="sec.feat">
+   <label class="tog"><span>🧠 Smart portions<small>When you swap a food, re-fit today's unticked portions to your targets</small></span><input type="checkbox" id="x-sm" v-model="dr.smart"></label>
+   <label class="tog"><span>💧 Water tracker</span><input type="checkbox" id="x-w" v-model="dr.water"></label>
+   <div class="fg" v-if="dr.water" style="margin:10px 0">
+    <label class="fld">Daily goal (ml)<input id="x-wg" type="number" step="250" v-model.number="dr.waterGoal"></label>
+    <label class="fld">Glass size (ml)<select id="x-gs" v-model.number="dr.glass"><option :value="200">200 ml</option><option :value="250">250 ml</option><option :value="300">300 ml</option><option :value="500">500 ml</option></select></label>
+   </div>
+   <label class="tog"><span>🧪 Creatine reminder</span><input type="checkbox" id="x-cr" v-model="dr.cr"></label>
+   <label class="tog"><span>✨ Describe food to Claude<small>Type what you ate and Claude estimates its nutrition. Uses your Claude usage; asks permission the first time.</small></span><input type="checkbox" id="x-ai" v-model="dr.ai"></label>
+  </div>
+ </section>
+ <section class="sct" :class="{op:sec.myf}">
+  <button class="sch" type="button" :aria-expanded="sec.myf?'true':'false'" @click="sec.myf=!sec.myf"><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="stt"><b>⭐ My foods</b><small>Your own foods and the defaults you changed</small></span></button>
+  <div class="scb" v-show="sec.myf">
+   <div v-if="!foods.custom.length&&!editedIds.length" class="mut sm">Foods you create or defaults you change show up here.</div>
+   <div class="mf" v-for="c in foods.custom" :key="c.id"><div><b>{{c.n}}</b><small>per {{c.per}} {{c.u}} · {{c.k}} kcal · P {{c.p}} · C {{c.c}} · F {{c.f}}</small></div><button class="btn" type="button" @click="deleteCustom(c.id)">Delete</button></div>
+   <div class="mf" v-for="id in editedIds" :key="id"><div><b>{{FE[id]}} {{FD[id].n}}</b><small>your default · {{r1(FD[id].k)}} kcal · P {{r1(FD[id].p)}} · C {{r1(FD[id].c)}} · F {{r1(FD[id].f)}} per {{FD[id].per}} {{FD[id].u}}</small></div><button class="btn" type="button" @click="resetEdit(id)">Reset</button></div>
+  </div>
+ </section>
+ <section class="sct" :class="{op:sec.foot}">
+  <button class="sch" type="button" :aria-expanded="sec.foot?'true':'false'" @click="sec.foot=!sec.foot"><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="stt"><b>🧾 Footer</b><small>Name shown, tagline, year, credits</small></span></button>
+  <div class="scb" v-show="sec.foot">
+   <div class="fprev">{{dr.footYear?'© '+year+' ':''}}<b>{{dr.footName||pd.name||prof.name||'You'}}</b><span v-if="dr.footTag"> · {{dr.footTag}}</span><span v-if="dr.footCredits"> · {{CREDITS}}</span></div>
+   <div class="fg">
+    <label class="fld">Name shown<input id="s-fn" type="text" maxlength="30" v-model="dr.footName" :placeholder="pd.name||'Your name'"></label>
+    <label class="fld">Tagline<input id="s-ft" type="text" maxlength="60" v-model="dr.footTag" placeholder="Apex"></label>
+   </div>
+   <label class="tog"><span>📅 Show the year</span><input type="checkbox" id="s-fy" v-model="dr.footYear"></label>
+   <label class="tog"><span>🛠️ Show the "Built with" credits</span><input type="checkbox" id="s-fc" v-model="dr.footCredits"></label>
+  </div>
+ </section>
+ <section class="sct" :class="{op:sec.data}">
+  <button class="sch" type="button" :aria-expanded="sec.data?'true':'false'" @click="sec.data=!sec.data"><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="stt"><b>💾 Data</b><small>Copy, rebuild menus, restore, reset</small></span></button>
+  <div class="scb" v-show="sec.data">
+   <div class="syncl"><i :class="{ok:sync.s==='synced'}"></i>{{syncText}}</div>
+   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+    <button class="btn" type="button" @click="exportData">📋 Copy my data</button>
+    <button class="btn" type="button" @click="rebuildPlans">🔁 Rebuild weekly menus</button>
+    <button class="btn" type="button" style="color:#f43f5e" @click="resetAll">{{ui.rc?'Tap again to erase everything':'🗑️ Reset everything'}}</button>
+   </div>
+   <details style="margin-top:12px">
+    <summary class="mut sm" style="cursor:pointer">📥 Restore from a backup</summary>
+    <label class="fld" style="margin-top:8px">Paste the text you copied<textarea id="imp-t" v-model="ui.imp" placeholder='{"prof": …}' style="min-height:120px"></textarea></label>
+    <button class="btn" type="button" @click="importData">📥 Restore my data</button>
+    <p class="mut sm">This replaces everything in the app with the backup.</p>
+   </details>
+   <p class="mut sm">Rebuilding menus resets each weekday's usual meals to the base plan for your targets and food rules. Your logged days are kept.</p>
+  </div>
+ </section>
  <p class="mut sm" v-if="upd.current" style="margin-top:14px">Apex v{{upd.current}} · updates install themselves</p>
  <div class="dfoot">
   <button class="btn pri" type="button" @click="saveSet">💾 Save</button>
@@ -1657,7 +1805,7 @@ const TPL = [
  post:['{p}, khejur & hung doi with peyara',[['whey',1,'p'],['dates',3,'x'],['hung_doi',200,'p'],['guava',150,'x'],['peanuts',10,'f']]]}}
 ];
 const PRESETS = [{n:'Your numbers',x:1},{n:'Leaner, −10% kcal',x:0.9},{n:'Gain-leaning, +10% kcal',x:1.1},{n:'Low-carb rest day',lc:true}];
-const defaults = ()=>({K:BASE.K,P:BASE.P,C:BASE.C,F:BASE.F,ws:'13:00',we:'00:00',wt:'21:00',wd:90,gym:[true,true,true,true,true,true,false],noBeef:false,noRed:false,noMeat:false,redRice:false,whey:true,bar:true,cr:true,smart:true,water:true,waterGoal:3000,glass:250,ai:true,clockTheme:'shobuj',fastTheme:'moon',ntf:{fast:true,meal:true,gym:true},lead:0,sound:'chime',alarmSound:'bell',vol:0.7,vib:true,alarms:[],tick:true,cheat:true,footName:'',footTag:'Apex',footYear:true,footCredits:true});
+const defaults = ()=>({K:BASE.K,P:BASE.P,C:BASE.C,F:BASE.F,ws:'13:00',we:'00:00',wt:'21:00',wd:90,gym:[true,true,true,true,true,true,false],noBeef:false,noRed:false,noMeat:false,redRice:false,whey:true,bar:true,cr:true,smart:true,water:true,waterGoal:3000,glass:250,ai:true,clockTheme:'shobuj',fastTheme:'moon',ntf:{fast:true,meal:true,gym:true},lead:0,sound:'chime',alarmSound:'bell',vol:0.7,vib:true,alarms:[],tick:true,cheat:true,footName:'',footTag:'Apex',footYear:true,footCredits:true,tgts:TGT_DEF()});
 const pdefaults = ()=>({name:'Shourobh',sex:'',height:null,age:null,weight:null});
 const LKEY = 'bd-recomp-v3';
 
@@ -1674,9 +1822,138 @@ const pkey = k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)
 const addDays = (k,n)=>{const d=pkey(k);d.setDate(d.getDate()+n);return dkey(d);};
 const wdOf = k=>(pkey(k).getDay()+1)%7;
 const clone = o=>JSON.parse(JSON.stringify(o));
+/* ---- Spreadsheet formulas, for the Targets page ------------------------
+   A tokeniser and a recursive-descent parser. Deliberately not eval(): a
+   target's formula is text somebody typed, and eval would hand it this
+   whole page. Tokens carry their character span, so renaming a row can
+   splice the source exactly and leave quoted text and spacing alone. */
+const TOK = src=>{
+ const t=[];const s=String(src);let i=0;
+ while(i<s.length){
+  const c=s[i],at=i;
+  if(c===' '||c==='\t'){i++;continue;}
+  if(c==='"'){let j=i+1,o='';
+   while(j<s.length){if(s[j]==='"'&&s[j+1]==='"'){o+='"';j+=2;continue;}if(s[j]==='"')break;o+=s[j++];}
+   if(j>=s.length)throw new Error('unclosed text');
+   i=j+1;t.push({k:'str',v:o,at:at,to:i});continue;}
+  if(/[0-9.]/.test(c)){let n='';
+   while(i<s.length&&/[0-9.]/.test(s[i]))n+=s[i++];
+   if(isNaN(parseFloat(n)))throw new Error('bad number');
+   t.push({k:'num',v:parseFloat(n),at:at,to:i});continue;}
+  if(/[A-Za-z_]/.test(c)){let w='';
+   /* one interior space is allowed, so "Walking steps" is a single name */
+   while(i<s.length&&/[A-Za-z0-9_ ]/.test(s[i])){if(s[i]===' '&&!/[A-Za-z0-9_]/.test(s[i+1]||''))break;w+=s[i++];}
+   t.push({k:'id',v:w,at:at,to:i});continue;}
+  const two=s.substr(i,2);
+  if(two==='<='||two==='>='||two==='<>'){i+=2;t.push({k:'op',v:two,at:at,to:i});continue;}
+  if('+-*/^&(),<>='.indexOf(c)>=0){i++;t.push({k:'op',v:c,at:at,to:i});continue;}
+  throw new Error('unexpected '+c);}
+ return t;};
+const FNUM = v=>{
+ if(typeof v==='number')return v;
+ const s=String(v).trim();
+ if(s.charAt(0)==='#')throw new Error(s);            /* propagate an error */
+ if(s==='')throw new Error('#EMPTY');  /* not filled in yet, not a mistake */
+ if(!/^-?\d*\.?\d+$/.test(s))throw new Error('#VALUE!');
+ return parseFloat(s);};
+const FSTR = v=>{
+ if(typeof v==='boolean')return v?'TRUE':'FALSE';
+ if(typeof v!=='number')return String(v);
+ if(!isFinite(v))throw new Error('#DIV/0!');
+ return String(Math.round(v*1e10)/1e10);};
+const FFN = {
+ ROUND:a=>{const p=Math.pow(10,a[1]===undefined?0:FNUM(a[1]));return Math.round(FNUM(a[0])*p)/p;},
+ ROUNDUP:a=>{const p=Math.pow(10,a[1]===undefined?0:FNUM(a[1]));return Math.ceil(FNUM(a[0])*p)/p;},
+ ROUNDDOWN:a=>{const p=Math.pow(10,a[1]===undefined?0:FNUM(a[1]));return Math.floor(FNUM(a[0])*p)/p;},
+ INT:a=>Math.floor(FNUM(a[0])),ABS:a=>Math.abs(FNUM(a[0])),SQRT:a=>Math.sqrt(FNUM(a[0])),
+ FLOOR:a=>Math.floor(FNUM(a[0])),CEILING:a=>Math.ceil(FNUM(a[0])),
+ MIN:a=>Math.min.apply(null,a.map(FNUM)),MAX:a=>Math.max.apply(null,a.map(FNUM)),
+ IF:a=>a[0]?a[1]:a[2],AND:a=>a.every(Boolean),OR:a=>a.some(Boolean)};
+const FPARSE = (tk,vars,known)=>{
+ let p=0;
+ const peek=()=>tk[p];
+ const eat=v=>{const t=tk[p];if(t&&t.k==='op'&&t.v===v){p++;return true;}return false;};
+ const primary=()=>{
+  const t=tk[p];
+  if(!t)throw new Error('unfinished');
+  if(t.k==='num'){p++;return t.v;}
+  if(t.k==='str'){p++;return t.v;}
+  if(eat('(')){const e=concat();if(!eat(')'))throw new Error('missing )');return e;}
+  if(eat('-'))return -FNUM(primary());
+  if(eat('+'))return FNUM(primary());
+  if(t.k==='id'){
+   p++;const nm=t.v;
+   if(peek()&&peek().k==='op'&&peek().v==='('){
+    p++;const args=[];
+    if(!(peek()&&peek().k==='op'&&peek().v===')'))do{args.push(concat());}while(eat(','));
+    if(!eat(')'))throw new Error('missing )');
+    const fn=FFN[nm.trim().toUpperCase()];
+    if(!fn)throw new Error('#NAME?');
+    return fn(args);}
+   const key=nm.trim().toLowerCase();
+   /* own keys only: a plain object answers to constructor and the rest of
+      Object.prototype, which is not a name anybody defined */
+   if(Object.prototype.hasOwnProperty.call(vars,key))return vars[key];
+   /* a name belonging to a row not worked out yet: come back to it */
+   throw new Error(known[key]?'#PENDING':'#NAME?');}
+  throw new Error('unexpected');};
+ const power=()=>{const l=primary();return eat('^')?Math.pow(FNUM(l),FNUM(power())):l;};
+ const mul=()=>{let l=power();
+  for(;;){if(eat('*'))l=FNUM(l)*FNUM(power());
+   else if(eat('/')){const r=FNUM(power());if(r===0)throw new Error('#DIV/0!');l=FNUM(l)/r;}
+   else return l;}};
+ const add=()=>{let l=mul();
+  for(;;){if(eat('+'))l=FNUM(l)+FNUM(mul());else if(eat('-'))l=FNUM(l)-FNUM(mul());else return l;}};
+ const cmp=()=>{const l=add(),t=peek();
+  if(t&&t.k==='op'&&['=','<','>','<=','>=','<>'].indexOf(t.v)>=0){p++;const r=add();
+   if(t.v==='=')return l===r;
+   if(t.v==='<>')return l!==r;
+   if(t.v==='<')return FNUM(l)<FNUM(r);
+   if(t.v==='>')return FNUM(l)>FNUM(r);
+   if(t.v==='<=')return FNUM(l)<=FNUM(r);
+   return FNUM(l)>=FNUM(r);}
+  return l;};
+ const concat=()=>{let l=cmp();while(eat('&'))l=FSTR(l)+FSTR(cmp());return l;};
+ const out=concat();
+ if(p<tk.length)throw new Error('unexpected trailing');
+ return out;};
+/* A cell holds a formula when it starts with =, and otherwise a plain
+   number or a plain piece of text. That one rule is the whole of adding,
+   editing and calculating a target. */
+const FCELL = (src,vars,known)=>{
+ const s=String(src==null?'':src).trim();
+ if(s.charAt(0)==='=')return FPARSE(TOK(s.slice(1)),vars,known);
+ if(s==='')return '';
+ if(/^-?\d*\.?\d+$/.test(s))return parseFloat(s);
+ return s;};
+/* Brackets in a formula mean a function call, so a unit cannot be part of
+   the name a row is referenced by: "BMI (kg/m2)" is referenced as BMI. */
+const FREF = n=>String(n).replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+/g,' ').trim();
+/* Splice by character span, so a rename leaves quoted text untouched. */
+const FRENAME = (src,oldRefs,nref)=>{
+ let s=String(src);
+ if(s.charAt(0)!=='=')return s;
+ let tk;try{tk=TOK(s.slice(1));}catch(e){return s;}
+ for(let i=tk.length-1;i>=0;i--){
+  const t=tk[i],nx=tk[i+1];
+  if(t.k!=='id')continue;
+  if(nx&&nx.k==='op'&&nx.v==='(')continue;            /* a function call */
+  if(oldRefs.indexOf(t.v.trim().toLowerCase())<0)continue;
+  s=s.slice(0,t.at+1)+nref+s.slice(t.to+1);}          /* +1 for the "=" */
+ return s;};
+/* The six rows of Targets.xlsx. BMI reads Height here: in the sheet the
+   height was typed into the formula, so changing C8 moved nothing. */
+const TGT_DEF = ()=>[
+ {id:'bmi',  n:'BMI (kg/m²)',        s:'=ROUND(Weight/(Height/100)^2, 1)'},
+ {id:'kcal', n:'Calorie intake (kcal)',   s:'=(Weight*22) & " – " & (Weight*24)'},
+ {id:'prot', n:'Protein intake (g)',      s:'=(Weight*1.6) & " – " & (Weight*2.2)'},
+ {id:'water',n:'Water intake (L)',        s:'=(Weight*40)/1000'},
+ {id:'loss', n:'Weight loss / week',      s:'=ROUND(Weight*0.005,2) & " – " & ROUND(Weight*0.01,2) & " kg"'},
+ {id:'steps',n:'Walking steps',           s:'=Weight*100'}];
+
 let UC = 0;
 const nu = ()=>'u'+Date.now().toString(36)+(++UC).toString(36)+Math.random().toString(36).slice(2,5);
-const parseHash = ()=>{const h=(location.hash||'').replace(/^#/,'');if(h==='history')return {v:'hist',id:null};if(h==='meals')return {v:'meals',id:null};if(h.startsWith('meal-'))return {v:'meal',id:h.slice(5)};return {v:'dash',id:null};};
+const parseHash = ()=>{const h=(location.hash||'').replace(/^#/,'');if(h==='history')return {v:'hist',id:null};if(h==='meals')return {v:'meals',id:null};if(h==='targets')return {v:'tgt',id:null};if(h.startsWith('meal-'))return {v:'meal',id:h.slice(5)};return {v:'dash',id:null};};
 
 const WHEEL={props:{modelValue:{type:Number,default:0},min:{type:Number,default:0},max:{type:Number,default:59},label:String},emits:['update:modelValue'],
  template:'<div class="wheel" role="spinbutton" tabindex="0" :aria-label="label" :aria-valuenow="modelValue" :aria-valuemin="min" :aria-valuemax="max" @keydown.up.prevent="bump(-1)" @keydown.down.prevent="bump(1)"><div class="wl">{{label}}</div><div class="wsc" ref="sc" @scroll.passive="onScroll"><div class="wpad"></div><div v-for="i in count" :key="i" class="wi" :class="{on:min+i-1===modelValue}" @click="pick(min+i-1)">{{String(min+i-1).padStart(2,\'0\')}}</div><div class="wpad"></div></div></div>',
@@ -1696,6 +1973,7 @@ const APP=Vue.createApp({setup(){
  if(saved&&saved.st)Object.assign(st,saved.st);
  else if(v2&&v2.st){for(const k of ['K','P','C','F','ws','we','noBeef','noRed','noMeat','redRice','whey','bar','cr'])if(k in v2.st)st[k]=v2.st[k];}
  delete st.weight;
+ if(!Array.isArray(st.tgts))st.tgts=TGT_DEF();
  const prof=reactive(Object.assign(pdefaults(),saved&&saved.prof||{}));
  const foods=reactive({edits:(saved&&saved.foods&&saved.foods.edits)||{},custom:(saved&&saved.foods&&saved.foods.custom)||[]});
  const FD=computed(()=>{const o={};for(const id in BASEF){const b=BASEF[id],e=foods.edits[id];o[id]=e?{...b,...e}:b;}for(const c of foods.custom)o[c.id]={tags:[],bn:'',...c,mine:true};return o;});
@@ -2280,12 +2558,132 @@ const APP=Vue.createApp({setup(){
  const week=computed(()=>{let k=0,p=0,n=0,hit=0,gym=0;for(let i=0;i<7;i++){const lg=logs[addDays(todayKey.value,-i)];if(!lg)continue;const e=eatenOf(lg);if(e.k>0){k+=e.k;p+=e.p;n++;}if(hitOf(lg))hit++;if(lg.gym)gym++;}return {k:n?k/n:0,p:n?p/n:0,hit,gym};});
 
  // settings
+ /* Settings was one scroll of ten headings with nothing to fold away.
+    Each is a disclosure now, and which ones you left open is remembered. */
+ const SECK='bd-recomp-secs';
+ const sec=reactive(Object.assign(
+  {prof:true,macros:false,fast:false,clock:false,alert:false,rules:false,feat:false,myf:false,foot:false,data:false},
+  (()=>{try{return JSON.parse(localStorage.getItem(SECK)||'null')||{};}catch(e){return {};}})()));
+ watch(sec,v=>{try{localStorage.setItem(SECK,JSON.stringify(v));}catch(e){}},{deep:true});
  const dr=reactive(defaults());
  const pd=reactive(pdefaults());
  const openSet=()=>{Object.assign(dr,clone(st));Object.assign(pd,clone(prof));pd.weight=curW.value;ui.rc=false;ui.set=true;};
  const dfast=computed(()=>{const ws=toM(dr.ws);let we=toM(dr.we);if(we<=ws)we+=1440;return 1440-(we-ws);});
  const est=computed(()=>{const w=curW.value,h=pd.height,a=pd.age,sx=pd.sex;if(!w||!h||!a||!sx)return null;const bmr=10*w+6.25*h-5*a+(sx==='m'?5:-161);const days=dr.gym.filter(Boolean).length;const maint=bmr*(1.2+0.075*days);const k=Math.round(maint*0.95/10)*10;return {maint,k,days,p:Math.round(w*2)};});
  const applyEst=()=>{const e=est.value;if(!e)return;const F=Math.round(e.k*0.25/9);Object.assign(dr,{K:e.k,P:e.p,F,C:Math.max(0,Math.round((e.k-e.p*4-F*9)/4))});};
+ // ---- Targets -------------------------------------------------------
+ /* Weight and height are not stored twice: they are the first two rows and
+    they read, and write, the profile the rest of the app already uses. */
+ const tgtRows=computed(()=>[
+   {id:'@w',n:'Weight (kg)',s:curW.value==null?'':String(curW.value),pro:true},
+   {id:'@h',n:'Height (cm)',s:prof.height==null?'':String(prof.height),pro:true}
+  ].concat((st.tgts||[]).map(r=>({id:r.id,n:r.n,s:r.s,pro:false}))));
+ /* Resolve in whatever order the dependencies allow, rather than making the
+    order on screen a rule to remember. Anything still unresolved once a full
+    pass makes no progress is in a loop. */
+ const tcalc=computed(()=>{
+  const rows=tgtRows.value,vars=Object.create(null),known=Object.create(null),out={};
+  rows.forEach(r=>{known[FREF(r.n).toLowerCase()]=true;});
+  let pend=rows.slice(),moved=true;
+  while(pend.length&&moved){
+   moved=false;const next=[];
+   for(const r of pend){
+    const key=FREF(r.n).toLowerCase();let val;
+    try{val=FSTR(FCELL(r.s,vars,known));out[r.id]={v:val===''?'\u2014':val,bad:false};}
+    catch(e){
+     if(e.message==='#PENDING'){next.push(r);continue;}
+     val=e.message.charAt(0)==='#'?e.message:'#ERROR';
+     /* a blank waiting on your weight reads as a dash, not as a failure */
+     out[r.id]=val==='#EMPTY'?{v:'\u2014',bad:false}:{v:val,bad:true};}
+    /* defined either way, so a dependent inherits the error instead of
+       waiting for ever and then being called circular */
+    if(!Object.prototype.hasOwnProperty.call(vars,key))vars[key]=val;
+    moved=true;}
+   pend=next;}
+  pend.forEach(r=>{out[r.id]={v:'#CIRCULAR!',bad:true};});
+  return {out:out,vars:vars,known:known};});
+ const tgRef=n=>FREF(n);
+ const tgRow=id=>(st.tgts||[]).find(r=>r.id===id)||null;
+ const tgDeps=row=>{
+  const ref=FREF(row.n).toLowerCase();
+  return (st.tgts||[]).filter(r=>{
+   if(r.id===row.id||String(r.s).charAt(0)!=='=')return false;
+   let tk;try{tk=TOK(String(r.s).slice(1));}catch(e){return false;}
+   return tk.some((t,i)=>{const nx=tk[i+1];return t.k==='id'&&!(nx&&nx.k==='op'&&nx.v==='(')&&t.v.trim().toLowerCase()===ref;});
+  }).map(r=>FREF(r.n));};
+ const tgChanged=id=>{const d=TGT_DEF().find(x=>x.id===id),r=tgRow(id);return !!(d&&r&&(d.n!==r.n||d.s!==r.s));};
+ const tgReset=id=>{const d=TGT_DEF().find(x=>x.id===id),r=tgRow(id);if(!d||!r)return;r.n=d.n;r.s=d.s;toast('↩️ Reset '+FREF(d.n));};
+ /* One editor at a time. Moving between rows is the awkward case: the tap on
+    the next row blurs the open input, and if blur re-rendered first the row
+    under the finger would be gone before the tap landed. So pointerdown, which
+    runs before blur, commits the open editor and claims the next one; the blur
+    that follows sees it is no longer the open one and stands down. */
+ const tg=reactive({edit:null,draft:'',warn:null});
+ const tgSave=()=>{
+  const e=tg.edit;if(!e)return;
+  const v=tg.draft;
+  if(e.id==='@w'){const n=parseFloat(v);if(n>20&&n<400){tlog.value.weight=+n.toFixed(1);prof.weight=tlog.value.weight;}return;}
+  if(e.id==='@h'){const n=parseFloat(v);if(n>80&&n<260)prof.height=Math.round(n);return;}
+  const row=tgRow(e.id);if(!row)return;
+  if(e.f==='name'){
+   const nv=String(v).trim();if(!nv||nv===row.n)return;
+   const oldRefs=[FREF(row.n).toLowerCase(),String(row.n).trim().toLowerCase()];
+   const nref=FREF(nv);
+   st.tgts.forEach(o=>{if(o.id!==row.id)o.s=FRENAME(o.s,oldRefs,nref);});
+   row.n=nv;
+  }else row.s=v;};
+ const tgOpen=(id,f,val)=>{
+  if(tg.edit&&tg.edit.id===id&&tg.edit.f===f)return;
+  if(tg.edit)tgSave();
+  tg.edit={id:id,f:f};tg.draft=val==null?'':String(val);tg.warn=null;
+  nextTick(()=>{const el=document.getElementById('tgi');if(el){el.focus();el.select();}});};
+ const tgKeep=()=>{tgSave();tg.edit=null;};
+ /* pointerdown has already swapped the button for the input by the time the
+    browser's own mousedown runs, so its default would hand focus to whatever
+    is under the finger now and blur the editor we just opened. Refuse that,
+    but leave the input's own mouse handling alone so the caret still works. */
+ const tgNoSteal=e=>{if(e.target&&e.target.id!=='tgi')e.preventDefault();};
+ const tgBlur=(id,f)=>{if(tg.edit&&tg.edit.id===id&&tg.edit.f===f)tgKeep();};
+ const tgDel=id=>{
+  const row=tgRow(id);if(!row)return;
+  if(tgDeps(row).length&&tg.warn!==id){tg.warn=id;return;}
+  const i=st.tgts.findIndex(r=>r.id===id);if(i<0)return;
+  const [gone]=st.tgts.splice(i,1);tg.warn=null;
+  toast('\U0001f5d1️ '+FREF(gone.n)+' deleted',()=>{st.tgts.splice(i,0,gone);});};
+ const tgNew=reactive({n:'',s:'='});
+ const tgPrev=computed(()=>{
+  const raw=String(tgNew.s||'').trim();
+  /* an empty box, or the bare "=" it starts life with, is not a mistake yet */
+  if(!raw||raw==='=')return {ok:false,v:''};
+  try{return {ok:true,v:FSTR(FCELL(tgNew.s,tcalc.value.vars,tcalc.value.known))};}
+  catch(e){
+   if(e.message==='#EMPTY')return {ok:true,v:'\u2014'};   /* fine to add it now */
+   return {ok:false,v:e.message==='#PENDING'?'#CIRCULAR!':(e.message.charAt(0)==='#'?e.message:'That formula will not parse')};}});
+ const tgPick=n=>{const r=FREF(n);if(!String(tgNew.s||'').trim())tgNew.s='=';tgNew.s+=r;};
+ const tgAdd=()=>{
+  const n=String(tgNew.n||'').trim();
+  if(!n){toast('Give the target a name first');return;}
+  if(!tgPrev.value.ok)return;
+  if(!Array.isArray(st.tgts))st.tgts=[];
+  st.tgts.push({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:n,s:String(tgNew.s).trim()});
+  tgNew.n='';tgNew.s='=';toast('\U0001f3af '+n+' added');};
+ /* The sheet's calorie row and the estimate in Settings are different
+    methods, so neither silently wins: this moves one across on purpose. */
+ const tgKcal=computed(()=>{
+  const o=tcalc.value.out['kcal'];if(!o||o.bad)return null;
+  const m=String(o.v).match(/-?\d+(\.\d+)?/g);if(!m||!m.length)return null;
+  const a=m.map(Number),mid=a.length>1?(Math.min.apply(null,a)+Math.max.apply(null,a))/2:a[0];
+  if(!(mid>500&&mid<8000))return null;
+  return Math.round(mid/10)*10;});
+ const tgUseKcal=()=>{
+  const k=tgKcal.value;if(!k)return;
+  const base=st.C*4+st.F*9,non=k-st.P*4;
+  st.K=k;
+  if(base>0&&non>0){const r=non/base;st.C=+(st.C*r).toFixed(1);st.F=+(st.F*r).toFixed(1);}
+  plans.forEach(pl=>fit(pl.meals.flatMap(m=>m.items)));
+  fit(tlog.value.meals.flatMap(m=>m.items),sum(tlog.value.extras));
+  toast('\U0001f525 Daily calories set to '+k);sweep();};
+
  const macroChanged=()=>{dr.K=Math.round((+dr.P||0)*4+(+dr.C||0)*4+(+dr.F||0)*9);};
  const kcalChanged=()=>{const base=dr.C*4+dr.F*9,non=dr.K-dr.P*4;if(base>0&&non>0){const r=non/base;dr.C=+(dr.C*r).toFixed(1);dr.F=+(dr.F*r).toFixed(1);}};
  const applyPreset=p=>{if(p.lc){Object.assign(dr,{P:BASE.P,C:+(BASE.C-50).toFixed(1),F:+(BASE.F+5).toFixed(1)});macroChanged();return;}
@@ -2296,7 +2694,7 @@ const APP=Vue.createApp({setup(){
   if(!(dr.P>0&&dr.C>0&&dr.F>0&&dr.K>0)){toast('Targets need to be above zero');return;}
   const rules=['noBeef','noRed','noMeat','redRice','whey','bar'].some(k=>dr[k]!==st[k]);
   const tg=['P','C','F'].some(k=>Math.abs(dr[k]-st[k])>0.01);
-  const keepAl=clone(st.alarms||[]);Object.assign(st,clone(dr));st.alarms=keepAl;Object.assign(prof,{name:(pd.name||'').trim().slice(0,30)||prof.name,sex:pd.sex,height:pd.height>80&&pd.height<260?Math.round(pd.height):prof.height,age:pd.age>10&&pd.age<110?Math.round(pd.age):prof.age});
+  const keepAl=clone(st.alarms||[]),keepT=clone(st.tgts||[]);Object.assign(st,clone(dr));st.alarms=keepAl;st.tgts=keepT;Object.assign(prof,{name:(pd.name||'').trim().slice(0,30)||prof.name,sex:pd.sex,height:pd.height>80&&pd.height<260?Math.round(pd.height):prof.height,age:pd.age>10&&pd.age<110?Math.round(pd.age):prof.age});
   if(pd.weight>20&&pd.weight<400&&Math.abs(pd.weight-(curW.value||0))>0.001){tlog.value.weight=+(+pd.weight).toFixed(1);prof.weight=tlog.value.weight;}
   if(rules){DAYS.forEach((_,i)=>{plans[i]=buildPlan(i);});refreshToday();toast('🥗 Menus rebuilt with your food rules');}
   else if(tg){plans.forEach(p=>fit(p.meals.flatMap(m=>m.items)));fit(tlog.value.meals.flatMap(m=>m.items),sum(tlog.value.extras));toast('🎯 Portions re-fitted to your new targets');}
@@ -2452,6 +2850,7 @@ const APP=Vue.createApp({setup(){
  watch(()=>ui.tools,v=>{if(v&&!rafW)rafW=requestAnimationFrame(wLoop);});
  const animIn=()=>{const g0=G();if(!g0)return;const g={from:(sel,v)=>{if(document.querySelector(sel))g0.from(sel,v);}};nextTick(()=>{if(route.v==='dash'&&cheatOn.value){g.from('.ctitle span',{y:-60,rotate:-20,opacity:0,duration:.9,stagger:.12,ease:'back.out(2.2)'});g.from('.ctxt>p,.ccount,.cbtns',{y:24,opacity:0,duration:.6,stagger:.08,delay:.3,ease:'power3.out'});g.from('.cwheelbox',{scale:.6,rotate:-30,opacity:0,duration:1.1,delay:.2,ease:'elastic.out(1,0.6)'});setTimeout(()=>{const el=document.querySelector('.ctitle');if(el){burst({currentTarget:el},['🎉','🍕','🍔','🍩','😋'],60);sfx('win');}},500);}
   else if(route.v==='dash'){g.from('.hg>*',{y:24,opacity:0,duration:.7,stagger:.07,ease:'back.out(1.6)'});g.from('.hc',{scale:.85,opacity:0,rotate:-12,duration:1.1,ease:'elastic.out(1,0.6)'});g.from('.hb>div',{y:20,opacity:0,duration:.6,stagger:.08,delay:.2,ease:'back.out(1.5)'});}
+  else if(route.v==='tgt'){g.from('.trow',{y:18,opacity:0,duration:.5,stagger:.04,ease:'power3.out'});g.from('.tgrid .panel',{opacity:0,duration:.4});}
   else if(route.v==='meals'){g.from('.mcard',{y:34,opacity:0,scale:.94,duration:.75,stagger:.06,ease:'back.out(1.5)'});}
   else if(route.v==='meal'){g.from('.mph>*',{y:20,opacity:0,duration:.6,stagger:.07,ease:'back.out(1.6)'});g.from('.ms4',{y:20,opacity:0,duration:.55,stagger:.06,delay:.1,ease:'back.out(1.5)'});g.from('.frow:not(.hd)',{x:30,opacity:0,duration:.5,stagger:.05,delay:.2,ease:'power3.out'});}
   else g.from('.panel',{y:30,opacity:0,duration:.7,stagger:.1,ease:'back.out(1.4)'});});};
@@ -2473,6 +2872,7 @@ const APP=Vue.createApp({setup(){
   cellVal,cellEdited,saveDefault,clearOv,mn,mbn,mtag,ed,edT,edL,openEdit,edSave,edDefault,edReset,hist,fut,undo,redo,
   DAYS,DAYF,SN,PRESETS,fmt,hm,hhmm,r0,r1,im,sum,qty,iname,dish,mm,mDone,mPct,eatenOf,dateLabel,dayMon,tickMeal,tickItem,CREDITS,fdr,openFoot,saveFoot,resetFoot,nbars,GR,toggleGym,toggleCr,addGlass,gymShort,resetMeal,planMeal,SOUNDS,play,sfx,quickRest,cheatDay,cheatOn,showNormal,showCheat,cheatLeft,restartLabel,FALL,CSEG,spin,spinWheel,tH,tM,tS,aH,aM,aS,fmtA,WTK,SWN,TMN,AMN,SUBT,swA,swSubA,lapDots,tCol,tWedgeD,tRingD,tKnob,alSelId,selAl,alA,alInTxt,setAmPm,nowHands,wDown,wMove,wUp,setTool,pressFx,toM,askNtf,ntfPerm,alerts,dropAlert,tools,timerTxt,timerLeft,swTxt,swMs,TPRE,tin,setTimer,setCustom,startTimer,pauseTimer,resetTimer,addMin,swToggle,swLap,swReset,addAlarm,delAlarm,almOn,openTools,ring,stopRing,snooze,canHover,hov,hovDown,hovOut,hovMove,hovTap,hovClear,mkClick,hdot,hovAct,ct,ctVars,DIAL,NUMS,STARS,wall,THEMES,vp,vpEff,setView,pline,wdelta,year,mottoGo,
   openFood,swapOpts,swapTo,resetNutrition,removeItem,removeIt,deleteMeal,addMeal,mById,
+  sec,curW,tgtRows,tcalc,tg,tgNoSteal,tgOpen,tgKeep,tgBlur,tgSave,tgDel,tgDeps,tgRef,tgChanged,tgReset,tgNew,tgPrev,tgPick,tgAdd,tgKcal,tgUseKcal,
   openAdd,addFood,addQuick,estimate,addAi,fitRemaining,openDay,openSet,macroChanged,kcalChanged,applyPreset,saveSet,resetEdit,deleteCustom,rebuildPlans,resetAll,exportData,closeAll,doAct,
   upd,doUpdate,openPerm,importData};
 }});
