@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#FFFFFF</color>
+    <!-- The mark stands on the wallpaper with nothing behind it. Launchers that
+         insist on a backdrop (One UI, some skins) will still draw their own. -->
+    <color name="ic_launcher_background">#00000000</color>
 </resources>

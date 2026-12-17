@@ -57,6 +57,50 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pill.ok{background:linear-gradient(135deg,#0f766e,#22c55e)}
 .pill.soft{background:var(--soft);color:var(--mut)}
 
+/* ---------- the mark, in the header ---------- */
+.brand{display:flex;align-items:flex-start;gap:8.25px;line-height:0}
+.bflipw{width:25.3px;height:33px;flex:none;display:block;perspective:380px}
+.bflip{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d}
+.bface{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bface svg{display:block;width:100%;height:100%;overflow:visible}
+.bback{transform:rotateY(180deg)}
+.bpex{width:85.3px;height:33px;flex:none;overflow:visible}
+.bflipw.bdip{animation:bdip 1.15s cubic-bezier(.45,0,.55,1)}
+@keyframes bdip{0%{transform:scale(1)}48%{transform:scale(.87)}100%{transform:scale(1)}}
+
+/* ---------- the launch screen ---------- */
+/* Everything inside is laid out at a fixed 300x620 and then scaled to the phone as
+   one piece, so the choreography cannot drift apart on a different screen. */
+#spl{position:fixed;inset:0;z-index:200;overflow:hidden;transition:opacity .36s ease;
+  background:radial-gradient(118% 76% at 50% 46%,#11191b 0%,#080d0e 62%,#05090a 100%)}
+#spl.gone{opacity:0;pointer-events:none}
+#spStage{position:absolute;left:50%;top:50%;width:300px;height:620px;transform-origin:50% 50%;transform:translate(-50%,-50%)}
+#spGlow{position:absolute;top:262px;left:50%;width:380px;height:380px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(190,242,100,.11),rgba(190,242,100,0));pointer-events:none;opacity:0}
+#spScene{position:absolute;left:21px;top:150px;width:258px;height:210px}
+#spScene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#spA{transform-box:fill-box;transform-origin:50% 50%}
+#spSteam{position:absolute;pointer-events:none}
+#spSteam .grp{position:absolute;inset:0}
+#spSteam .grp i{position:absolute;display:block;opacity:0;
+  border-radius:52% 48% 44% 56% / 64% 58% 42% 36%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.78),rgba(255,255,255,.26) 46%,rgba(255,255,255,0) 100%);
+  mix-blend-mode:screen;will-change:transform,opacity}
+#spSteam .grp.go i{animation:spsteam var(--d) cubic-bezier(.18,.5,.34,1) var(--dl) both}
+@keyframes spsteam{
+  0%  {opacity:0;transform:translate3d(0,5px,0) scale(.3,.2) rotate(0deg)}
+  16% {opacity:var(--o)}
+  55% {opacity:calc(var(--o) * .5)}
+  100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(var(--sx),var(--sy)) rotate(var(--rot))}
+}
+#spMeta{position:absolute;left:0;right:0;top:350px;display:flex;flex-direction:column;align-items:center;gap:13px}
+#spBar{position:relative;width:112px;height:3px;border-radius:2px;background:rgba(94,234,212,.15);overflow:hidden;opacity:0}
+#spBar i{position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,#5eead4,#bef264);transform-origin:left center;transform:scaleX(0)}
+#spTag{margin:0;font-size:14px;font-weight:500;letter-spacing:.5px;color:#a8c3bd;text-align:center;opacity:0;
+  font-family:'Hind Siliguri',system-ui,sans-serif;text-shadow:0 3px 14px rgba(0,0,0,.9)}
+#spVer{position:absolute;left:0;right:0;bottom:26px;margin:0;text-align:center;font-size:9.5px;letter-spacing:2.6px;
+  font-family:'Hind Siliguri',system-ui,sans-serif;text-transform:uppercase;color:#3f5a56;opacity:0}
+
 /* nav */
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:calc(14px + var(--sat)) 14px}
 .brand{font:800 20px 'Anek Bangla',sans-serif;display:flex;align-items:center;gap:8px;white-space:nowrap}
@@ -639,8 +683,213 @@ body.one .cheat{flex:1 1 0;min-height:0}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="apexGV" x1="0" y1="1" x2="1" y2="0">
+ <stop offset="0" stop-color="#5eead4"></stop><stop offset="1" stop-color="#bef264"></stop>
+</linearGradient>
+<!-- The header mark follows the app's own green ramp, so it reads on both themes. -->
+<linearGradient id="apexBrand" x1="0" y1="1" x2="1" y2="0">
+ <stop offset="0" style="stop-color:var(--g1)"></stop><stop offset="1" style="stop-color:var(--g2)"></stop>
+</linearGradient>
+<!-- The X's diagonals run past the cap line and the baseline; this trims them flat
+     against both, because a butt cap is always perpendicular to its own stroke and
+     would leave the only slanted terminals in the word. -->
+<clipPath id="apexXcap" clipPathUnits="userSpaceOnUse"><rect x="150" y="0" width="90" height="60"></rect></clipPath>
+<symbol id="apexA" viewBox="0 0 46 60"><path d="M21.5 0 L24.5 0 L46 60 L33 60 L23 31 L13 60 L0 60 Z"></path></symbol>
+</defs></svg>
+
+<div id="spl" aria-hidden="true">
+<div id="spStage">
+ <div id="spGlow"></div>
+ <div id="spScene">
+  <svg viewBox="0 0 300 244">
+   <g transform="translate(61.4,149.8) scale(0.82)">
+    <g id="spPex" fill="none" stroke="#f4fffb" stroke-width="13" stroke-linecap="butt" stroke-linejoin="miter">
+     <path class="splt" d="M67.5 60 V6.5 H88 C95 6.5 97.5 11 97.5 16 C97.5 21 95 25 88 25 H67.5"></path>
+     <path class="splt" d="M159.5 6.5 H125.5 V53.5 H159.5 M125.5 31 H155"></path>
+     <path class="splt" clip-path="url(#apexXcap)" d="M178.23 -5 L211.27 65 M211.27 -5 L178.23 65"></path>
+    </g>
+   </g>
+   <g id="spA"><use href="#apexA" width="46" height="60" fill="url(#apexGV)"></use></g>
+  </svg>
+  <div id="spSteam"></div>
+ </div>
+ <div id="spMeta">
+  <div id="spBar"><i id="spBarFill"></i></div>
+  <p id="spTag">Your Body, Decoded.</p>
+ </div>
+ <p id="spVer"></p>
+</div>
+</div>
+
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <p id="boot">Loading your tracker…</p>
+<script>
+/* The launch screen. Runs before anything else on the page so the mark is on
+   screen the instant Android hands over, and takes itself out of the DOM when
+   it is done. A tap skips it; eight seconds kills it whatever happens. */
+(function(){
+  var spl = document.getElementById('spl');
+  if (!spl) return;
+  var stage = document.getElementById('spStage'),
+      scene = document.getElementById('spScene'),
+      steam = document.getElementById('spSteam'),
+      glow  = document.getElementById('spGlow'),
+      aHero = document.getElementById('spA'),
+      bar   = document.getElementById('spBar'),
+      fill  = document.getElementById('spBarFill'),
+      tag   = document.getElementById('spTag'),
+      ver   = document.getElementById('spVer');
+  var letters = [].slice.call(document.querySelectorAll('#spPex .splt'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  ver.textContent = 'v' + (window.APEX_VERSION || '');
+
+  /* one scale for the whole stage, so the 300x620 choreography holds together */
+  function fit(){
+    var k = Math.min(innerWidth / 300, innerHeight / 620);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + k + ')';
+  }
+  fit();
+  addEventListener('resize', fit);
+
+  function style(el, o){ for (var k in o) el.style[k] = o[k]; }
+  function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function lerp(a, b, t){ return a + (b - a) * t; }
+  function outCubic(t){ return 1 - Math.pow(1 - t, 3); }
+  function inOutCubic(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; }
+
+  var SCALE = 258 / 300;                 /* scene user units -> css px */
+  var ACX = 23, ACY = 30;                /* centre of the A's own cell */
+  var WS = .82, WX = 61.4, WY = 149.8;   /* the wordmark's seat */
+  var WMW = 216.1, WMH = 60;
+  var FROM = { cx:150, cy:58, s:1.70 };
+  var TO   = { cx: WX + ACX*WS, cy: WY + ACY*WS, s: WS };
+
+  function placeA(cx, cy, sc){
+    aHero.style.transform = 'translate(' + (cx - ACX) + 'px,' + (cy - ACY) + 'px) scale(' + sc + ')';
+  }
+
+  var LEN = letters.map(function(p){ return p.getTotalLength(); });
+  letters.forEach(function(p, i){ p.style.strokeDasharray = LEN[i]; });
+  function penUp(){   letters.forEach(function(p, i){ p.style.transition = 'none'; p.style.strokeDashoffset = LEN[i]; }); }
+  function penDown(){ letters.forEach(function(p, i){ p.style.transition = 'none'; p.style.strokeDashoffset = 0; }); }
+
+  /* steam, anchored on the letters themselves: x is a percentage across the
+     wordmark, y a percentage down the cap height */
+  steam.style.left = (WX*SCALE)+'px'; steam.style.top = (WY*SCALE)+'px';
+  steam.style.width = (WMW*WS*SCALE)+'px'; steam.style.height = (WMH*WS*SCALE)+'px';
+  var WISPS = {
+    a: [[7,46,20,.62,-7,-54,1.5,2.4,-13,1.8,0],[13,30,16,.54,5,-66,1.7,2.8,10,2.0,.14],[19,54,18,.46,9,-48,1.4,2.2,15,1.7,.28]],
+    p: [[31,42,21,.62,-8,-58,1.5,2.5,12,1.9,0],[38,28,17,.52,6,-70,1.8,2.9,-11,2.1,.13],[45,56,18,.46,10,-50,1.4,2.2,16,1.7,.26]],
+    e: [[58,44,20,.62,-9,-56,1.5,2.5,-15,1.9,0],[64,26,16,.52,4,-72,1.8,3.0,9,2.1,.13],[71,58,18,.46,11,-48,1.4,2.1,14,1.7,.26]],
+    x: [[84,42,21,.62,-6,-60,1.6,2.6,13,1.9,0],[90,28,17,.52,8,-68,1.8,2.9,-10,2.1,.13],[96,56,18,.46,5,-50,1.4,2.2,12,1.7,.26]]
+  };
+  var groups = {};
+  Object.keys(WISPS).forEach(function(k){
+    var g = document.createElement('div'); g.className = 'grp';
+    WISPS[k].forEach(function(b){
+      var w = b[2], h = Math.round(w * .6), i = document.createElement('i');
+      i.style.cssText = 'left:'+b[0]+'%;top:'+b[1]+'%;width:'+w+'px;height:'+h+'px;'+
+        'margin-left:'+(-w/2)+'px;margin-top:'+(-h/2)+'px;filter:blur('+Math.max(2,Math.round(w/7))+'px);'+
+        '--o:'+b[3]+';--dx:'+b[4]+'px;--dy:'+b[5]+'px;--sx:'+b[6]+';--sy:'+b[7]+';--rot:'+b[8]+'deg;--d:'+b[9]+'s;--dl:'+b[10]+'s';
+      g.appendChild(i);
+    });
+    steam.appendChild(g); groups[k] = g;
+  });
+  function puff(k){ var g = groups[k]; g.classList.remove('go'); void g.offsetWidth; g.classList.add('go'); }
+
+  var timers = [], raf = 0, done = false;
+  function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
+
+  function fall(dur){
+    var t0 = performance.now();
+    (function step(now){
+      var p = clamp((now - t0) / dur);
+      placeA(lerp(FROM.cx, TO.cx, inOutCubic(clamp((p - .14) / .86))),
+             lerp(FROM.cy, TO.cy, outCubic(p)),
+             lerp(FROM.s,  TO.s,  inOutCubic(p)));
+      if (p < 1) raf = requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function finish(){
+    if (done) return;
+    done = true;
+    timers.forEach(clearTimeout); cancelAnimationFrame(raf);
+    spl.classList.add('gone');
+    setTimeout(function(){ if (spl.parentNode) spl.parentNode.removeChild(spl); }, 420);
+  }
+  spl.addEventListener('click', finish);
+  setTimeout(finish, 8000);
+
+  if (reduce){
+    placeA(TO.cx, TO.cy, TO.s); aHero.style.opacity = '1'; penDown();
+    style(bar, { opacity:'1' }); style(fill, { transform:'scaleX(1)' });
+    style(tag, { opacity:'1' }); style(ver, { opacity:'1' });
+    at(900, finish);
+    return;
+  }
+
+  /* reset */
+  aHero.style.transition = 'none';
+  placeA(FROM.cx, FROM.cy, FROM.s * .72);
+  aHero.style.opacity = '0';
+  penUp();
+  void aHero.getBoundingClientRect();
+
+  /* the A, on its own */
+  at(100, function(){
+    aHero.style.transition = 'transform .78s cubic-bezier(.16,1.05,.3,1), opacity .4s ease';
+    placeA(FROM.cx, FROM.cy, FROM.s);
+    aHero.style.opacity = '1';
+    style(glow, { transition:'opacity 1.2s ease', opacity:'1' });
+  });
+
+  /* it falls, and steams where it lands */
+  at(960, function(){ aHero.style.transition = 'none'; fall(900); });
+  at(1720, function(){ puff('a'); });
+
+  /* the name gets written, each letter steaming as it arrives */
+  var START = 1780, STEP = 250, DRAW = 430, KEY = ['p','e','x'];
+  letters.forEach(function(p, i){
+    at(START + i*STEP, function(){
+      p.style.transition = 'stroke-dashoffset ' + DRAW + 'ms cubic-bezier(.4,0,.25,1)';
+      p.style.strokeDashoffset = '0';
+    });
+    at(START + i*STEP + 170, function(){ puff(KEY[i]); });
+  });
+
+  /* nothing below the word exists until the word is finished. The track and the
+     tagline arrive as one unit; the fill follows a beat later, so it reads as a
+     bar loading rather than a line growing out of nothing. */
+  var tEnd = START + 2*STEP + DRAW;               /* 2710 */
+  at(tEnd + 90, function(){
+    style(bar, { transition:'opacity .3s ease', opacity:'1' });
+    style(tag, { transition:'opacity .5s ease, transform .6s cubic-bezier(.2,.8,.25,1)', opacity:'1', transform:'none' });
+  });
+  at(tEnd + 220, function(){ style(fill, { transition:'transform .62s cubic-bezier(.4,0,.2,1)', transform:'scaleX(1)' }); });
+  at(tEnd + 280, function(){ style(ver, { transition:'opacity .6s ease', opacity:'1' }); });
+  at(tEnd + 930, finish);                          /* gone by ~4.0s */
+})();
+
+/* The A turns on its own axis every half minute: green on one face, the text
+   colour on the other, so the word changes colour as it goes round. */
+(function(){
+  var w = document.getElementById('bflipw'), f = document.getElementById('bflip');
+  if (!w || !f) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var turn = 0;
+  setInterval(function(){
+    if (document.hidden) return;
+    turn += 540;
+    f.style.transition = 'transform 1.15s cubic-bezier(.56,.02,.28,1)';
+    f.style.transform = 'rotateY(' + turn + 'deg)';
+    w.classList.remove('bdip'); void w.offsetWidth; w.classList.add('bdip');
+  }, 30000);
+})();
+</script>
+
 <div id="app" v-cloak>
 <transition name="drop"><div class="pvbar" v-if="vp.mode!=='auto'" role="status">
  <span>{{vp.mode==='phone'?'📱 Phone preview':'🖥️ PC preview'}} <small>{{vp.mode==='phone'?'390 × 844':'1280 × 800'}}</small></span>
@@ -661,7 +910,19 @@ body.one .cheat{flex:1 1 0;min-height:0}
 <div class="cq" id="cq">
 <div class="mbk" v-if="ui.menu" @click="ui.menu=false"></div>
 <header class="wrap nav">
- <div class="brand">🥗 <span>Apex</span></div>
+ <div class="brand" role="img" aria-label="Apex">
+  <span class="bflipw" id="bflipw"><span class="bflip" id="bflip">
+   <span class="bface"><svg viewBox="0 0 46 60" aria-hidden="true"><use href="#apexA" width="46" height="60" fill="url(#apexBrand)"></use></svg></span>
+   <span class="bface bback"><svg viewBox="0 0 46 60" aria-hidden="true"><use href="#apexA" width="46" height="60" fill="currentColor"></use></svg></span>
+  </span></span>
+  <svg class="bpex" viewBox="61 0 155.1 60" aria-hidden="true">
+   <g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M67.5 60 V6.5 H88 C95 6.5 97.5 11 97.5 16 C97.5 21 95 25 88 25 H67.5"></path>
+    <path d="M159.5 6.5 H125.5 V53.5 H159.5 M125.5 31 H155"></path>
+    <path clip-path="url(#apexXcap)" d="M178.23 -5 L211.27 65 M211.27 -5 L178.23 65"></path>
+   </g>
+  </svg>
+ </div>
  <div class="rgt">
  <nav class="links" aria-label="Pages">
   <a href="#today" :class="{on:route.v==='dash'}">📊 <span class="lt">Dashboard</span></a>

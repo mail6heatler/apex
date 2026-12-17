@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same peak, flat, for Android's themed icons. The system supplies the tint. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M52.70,28.00 L55.30,28.00 L73.94,80.00 L62.67,80.00 L54.00,54.87 L45.34,80.00 L34.07,80.00 Z"/>
+</vector>

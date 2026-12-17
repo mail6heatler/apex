@@ -3,7 +3,7 @@
   "appName": "Apex",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#f2fbf7"
+    "backgroundColor": "#080D0E"
   },
   "plugins": {
     "SystemBars": {

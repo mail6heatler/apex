@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launch is dark whichever way the system theme is set, because the launch
+         screen itself is dark. Keeping the window the same colour means nothing
+         pale flashes between Android's splash and the page painting its own. -->
+    <color name="apexLaunch">#080D0E</color>
+</resources>

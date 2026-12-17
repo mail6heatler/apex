@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Apex peak: two strokes meeting at a point, no crossbar and no counter.
+  Drawn 52dp tall on the 108dp adaptive canvas and centred on 54,54, so the
+  outer corners of the legs stay inside the 66dp circle every launcher mask
+  is guaranteed to keep. The gradient runs bottom-left to top-right, the same
+  way round as the mark everywhere else.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M52.70,28.00 L55.30,28.00 L73.94,80.00 L62.67,80.00 L54.00,54.87 L45.34,80.00 L34.07,80.00 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="34.07"
+                android:startY="80"
+                android:endX="73.94"
+                android:endY="28">
+                <item android:offset="0" android:color="#FF5EEAD4"/>
+                <item android:offset="1" android:color="#FFBEF264"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
