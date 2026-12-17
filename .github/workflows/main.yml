@@ -54,10 +54,13 @@ jobs:
       - name: Build the web app (offline libraries and fonts)
         run: npm run prepare-web
 
+      # capacitor-assets used to run here and rebuild every launcher icon from the
+      # PNGs in assets/, overwriting the committed ones on each build. The mark is a
+      # vector now (android/app/src/main/res/drawable/ic_apex_foreground.xml): one
+      # path, sharp at every density, with a monochrome layer for themed icons. It is
+      # checked in, so there is nothing to generate and nothing to overwrite it.
       - name: Put the web app into the Android project
-        run: |
-          npx capacitor-assets generate --android || echo "::warning::Icon generation was skipped."
-          npx cap sync android
+        run: npx cap sync android
 
       - name: SECRET CHECK - ANDROID_KEYSTORE_BASE64 is set
         env:
