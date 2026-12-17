@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The mark stands on the wallpaper with nothing behind it. Launchers that
-         insist on a backdrop (One UI, some skins) will still draw their own. -->
-    <color name="ic_launcher_background">#00000000</color>
+    <!-- Deep teal, the dark end of the brand gradient. A transparent background
+         is not really transparent: launchers that meet one fill the shape
+         themselves, and on a dark skin that fill came out black under a green
+         mark. Naming the colour takes the choice back. -->
+    <color name="ic_launcher_background">#09363A</color>
 </resources>
