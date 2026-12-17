@@ -2338,19 +2338,42 @@ const APP=Vue.createApp({setup(){
  const APK=(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.ApkUpdater)||null;
  const upd=reactive({show:false,stage:'idle',percent:0,version:'',current:window.APEX_VERSION||'',notes:'',url:'',err:'',needPerm:false});
  const verNum=v=>{const p=String(v||'0').split('.').map(x=>parseInt(x,10)||0);return (p[0]||0)*10000+(p[1]||0)*100+(p[2]||0);};
+ const REPO='mail6heatler/apex';
+ const RAW='https://raw.githubusercontent.com/'+REPO+'/';
+ // First choice, because it is the only source that carries the release notes.
+ const fromApi=async()=>{
+  const r=await fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{accept:'application/vnd.github+json'},cache:'no-store'});
+  if(!r.ok)return null;                   // offline, no release yet, or GitHub's hourly cap
+  const rel=await r.json();
+  if(rel.draft||rel.prerelease)return null;
+  const v=String(rel.tag_name||'').replace(/^v/,'');
+  const apk=(rel.assets||[]).find(a=>a.name&&a.name.endsWith('.apk'));
+  if(!v||!apk||!String(apk.browser_download_url||'').startsWith('https://github.com/'))return null;
+  return {v:v,url:apk.browser_download_url,notes:String(rel.body||'').trim().slice(0,400)};
+ };
+ // The backstop. That API allows sixty calls an hour per IP address, shared with
+ // everything else on the same network, and answers 403 once they are gone — which
+ // leaves this app silently unable to see its own releases. raw.githubusercontent.com
+ // is a CDN with no such ceiling. package.json on main carries the version CI is
+ // building or has built; the tag only comes into existence when that build published
+ // its release, so reading the same file at the tag is how we know the APK is really
+ // there before offering it.
+ const fromRaw=async()=>{
+  const r=await fetch(RAW+'main/package.json',{cache:'no-store'});
+  if(!r.ok)return null;
+  const v=String((await r.json()).version||'');
+  if(!/^\d+\.\d+\.\d+$/.test(v))return null;
+  const tagged=await fetch(RAW+'v'+v+'/package.json',{cache:'no-store'});
+  if(!tagged.ok)return null;              // tagged, but the release is still building
+  return {v:v,url:'https://github.com/'+REPO+'/releases/download/v'+v+'/Apex.apk',notes:''};
+ };
  const checkUpdate=async()=>{
-  if(!APK||!window.APEX_VERSION)return;
+  if(!APK||!window.APEX_VERSION||upd.show||upd.stage!=='idle')return;
   try{
-   const r=await fetch('https://api.github.com/repos/mail6heatler/apex/releases/latest',{headers:{accept:'application/vnd.github+json'},cache:'no-store'});
-   if(!r.ok)return;                       // offline, no release yet, or GitHub's hourly cap: stay quiet
-   const rel=await r.json();
-   if(rel.draft||rel.prerelease)return;
-   const v=String(rel.tag_name||'').replace(/^v/,'');
-   if(verNum(v)<=verNum(window.APEX_VERSION))return;
-   const apk=(rel.assets||[]).find(a=>a.name&&a.name.endsWith('.apk'));
-   if(!apk||!String(apk.browser_download_url||'').startsWith('https://github.com/'))return;
-   upd.version=v;upd.url=apk.browser_download_url;
-   upd.notes=String(rel.body||'').trim().slice(0,400);
+   const rel=await fromApi().catch(()=>null)||await fromRaw().catch(()=>null);
+   if(!rel)return;
+   if(verNum(rel.v)<=verNum(window.APEX_VERSION))return;
+   upd.version=rel.v;upd.url=rel.url;upd.notes=rel.notes;
    upd.stage='idle';upd.err='';upd.needPerm=false;upd.show=true;
   }catch(e){}                             // a failed check never bothers the user
  };
@@ -2372,8 +2395,18 @@ const APP=Vue.createApp({setup(){
    upd.err=(e&&e.message)?e.message:'The update could not be downloaded';
   }finally{if(h)try{h.remove();}catch(e){}}
  };
- // Checked once a launch, and shown every launch until it is installed.
- onMounted(()=>{setTimeout(checkUpdate,1500);});
+ // onMounted fires on a cold start only. Android keeps the WebView alive while the
+ // app sits in the recents list, so an app that is never properly closed would check
+ // once and then never look again. Coming back to it counts as a fresh look, as long
+ // as the last one was a while ago.
+ let lastLook=0;
+ const maybeCheck=()=>{
+  if(Date.now()-lastLook<15*60*1000)return;
+  lastLook=Date.now();
+  checkUpdate();
+ };
+ onMounted(()=>{setTimeout(maybeCheck,1500);});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeCheck();});
  const closeAll=()=>{ui.menu=false;ui.tools=null;ui.foot=false;ui.set=false;ui.food=null;ui.add=null;ui.copy='';ui.emo=false;ed.open=false;};
 
  // persistence and sync
